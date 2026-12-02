@@ -461,3 +461,27 @@ dialog.side[open]{animation:fade .45s ease}
 /* 2 Dec: the flavour staircase runs almost edge to edge */
 @media (min-width:761px){.selt ul{width:auto;margin:0 max(2vw,16px)}}
 @media (min-width:761px){.selt{padding-left:0;padding-right:0}.selt .can-name{padding-left:0}}
+/* 2 Dec: the system page is one full screen, no space left for a footer */
+.sys-page main{margin-bottom:0;box-shadow:none}
+.sys-page{background:var(--bark)}
+.sys-hero.only{min-height:100svh;height:auto;justify-content:flex-end}
+.sys-hero.only::before{opacity:.16}
+.sys-hero.only .foot-row{margin-top:clamp(56px,12vh,140px)}
+/* 2 Dec: the top header switches to the phone layout before its links can wrap */
+.tophead nav{flex-wrap:nowrap;white-space:nowrap}
+@media (max-width:1100px){
+  .tophead{grid-template-columns:1fr auto;padding:18px max(3vw,16px)}
+  .tophead nav{display:none}.tophead .mob{display:block;justify-self:end}
+  .tophead .home{width:clamp(120px,14vw,150px)}
+}
+.sys-hero.only{padding-top:96px}.sys-hero.only h1{margin-bottom:3vh}.sys-hero.only .foot-row{margin-top:clamp(48px,10vh,120px)}
+/* 2 Dec: flavour names centred; Explore hangs off the right so the names stay centred */
+@media (min-width:761px){.selt ul{text-align:center;width:auto;margin:0 auto}.selt ul li{margin-left:0}}
+/* 2 Dec: one full-width terrace picture across the top of the footer */
+.foot-big.es .fpics{grid-template-columns:1fr}
+.foot-big.es .fpics img{object-position:50% 58%}
+@media (min-width:761px) and (max-height:800px){.sys-hero.only{padding-top:84px;padding-bottom:5vh}.sys-hero.only h1{font-size:clamp(48px,6.2vw,100px)}.sys-hero.only .foot-row{margin-top:40px}}
+/* 2 Dec: the stack can starts smaller and centred inside the inset picture, and grows with it */
+@media (min-width:761px){.bigcan{left:50%;top:50%;height:min(70vh,780px);scale:var(--cs,.58);transform-origin:50% 50%}}
+@media (max-width:760px){.bigcan{scale:var(--cs,.58);transform-origin:50% 100%}}
+@media (max-width:760px){.bigcan{bottom:calc(var(--ins,16%) + 4vh)}}

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wildbark · Ideas Seltzer (demo brand)</title>
+<meta name="description" content="{{footer.demo}}">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://wildbark.world/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wildbark.world/">
+<meta property="og:title" content="Wildbark · Ideas Seltzer (demo brand)">
+<meta property="og:description" content="{{footer.demo}}">
+<meta property="og:image" content="https://wildbark.world/img/hero-crit.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Filled from the Wildbark kit, version {{KIT_VERSION}}. This page is an adapter: change the kit, then rebuild. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#idea">Skip to content</a>
+
+{{DOCK}}
+
+<main>
+<section class="hero" id="top" aria-label="Wildbark">
+  <header class="tophead">
+    <nav aria-label="Sections">{{LINKS}}</nav>
+    <a class="home" href="#top" aria-label="Wildbark">{{WORDMARK}}</a>
+    <nav class="r" aria-label="More"><a href="system.html">{{nav.system}}</a><button data-reveal>{{nav.where}}</button></nav>
+    <button class="mob" id="mobMenu">{{nav.menu}}</button>
+  </header>
+  <img class="slide on" src="img/hero-crit.jpg" alt="">
+  <img class="slide" src="img/hero-fridge.jpg" alt="">
+  <img class="slide" src="img/hero-limestone.jpg" alt="">
+  <img class="slide" src="img/hero-sculptor.jpg" alt="">
+  <h1 class="lockup"><span class="sr">Wildbark. Dedicated to the research and development of good ideas.</span>{{DESC_LINE}}{{DESC_STACK}}</h1>
+  <div class="foot">
+    <p class="hblurb">{{footer.blurb}}</p>
+    <a class="label" href="#idea">{{hero.link}}</a>
+  </div>
+</section>
+
+<section class="phil" id="idea" aria-label="{{nav.links.0}}">
+  <div class="ph">
+    <figure class="tile t1" data-speed="-.06"><img src="img/tile-plans.jpg" alt="" loading="lazy"></figure>
+    <figure class="tile t2" data-speed=".05"><img src="img/tile-tumble.jpg" alt="" loading="lazy"></figure>
+    <div class="inner"><h2>{{philosophy.one}}</h2><p class="sub">{{philosophy.one_p}}</p></div>
+  </div>
+  <div class="ph two">
+    <figure class="tile t3" data-speed="-.05"><img src="img/tile-bench.jpg" alt="" loading="lazy"></figure>
+    <figure class="tile t4" data-speed=".06"><img src="img/tile-fan.jpg" alt="" loading="lazy"></figure>
+    <div class="inner"><h2>{{philosophy.two}}</h2><p class="sub">{{philosophy.two_p}}</p></div>
+  </div>
+</section>
+
+<section class="ingr" id="stack" aria-label="{{nav.links.1}}">
+  <div class="stick">
+    <div class="card" id="card">
+      {{STACK_BGS}}
+      <div class="bigcan" id="bigcan" aria-hidden="true">
+        <img class="sizer" src="img/can-fl-1.webp" alt="">
+        <img class="on" src="img/can-fl-1.webp" alt=""><img src="img/can-fl-2.webp" alt=""><img src="img/can-fl-3.webp" alt=""><img src="img/can-fl-4.webp" alt="">
+      </div>
+      <div class="intro" id="intro"><h2>{{ingredients.title}}</h2><p>{{ingredients.support}}</p></div>
+      {{CHAPTERS}}
+      <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="selt" id="seltzers" aria-label="{{nav.links.2}}">
+  {{DUSK}}
+  <div class="veil"></div>
+  <div class="follow" id="follow" aria-hidden="true">{{FOLLOW}}</div>
+  <h2>{{seltzers.title}}</h2>
+  <ul>{{CAN_LIST}}</ul>
+  <p class="label hint">{{seltzers.hint}}</p>
+</section>
+
+<section class="studio" id="studio" aria-label="{{nav.links.3}}">
+  <div class="pin">
+    <h2>{{studio.title}}</h2>
+    <div class="track2" id="reel">{{SHOTS}}</div>
+  </div>
+</section>
+
+<section class="reviews" aria-label="{{reviews.label}}">
+  <div class="qwrap">{{QUOTES}}</div>
+  <div class="dots">{{DOTS}}</div>
+  <p class="small">{{reviews.note}}</p>
+</section>
+
+<section class="faq" id="questions" aria-label="{{faq.eyebrow}}">
+  <h2>{{faq.eyebrow}}</h2>
+  <div>{{FAQ}}
+    <div class="ask"><p>{{faq.cta.line}}</p><p><a class="btn" href="https://www.ton-studio.xyz/systems" target="_blank" rel="noopener">{{faq.cta.site}}</a> <a class="mail" href="mailto:clint@tonstudio.xyz">{{faq.cta.mail}}</a></p></div>
+  </div>
+</section>
+
+<section class="last" aria-label="{{last.line}}">
+  <div class="track" aria-hidden="true"><span>{{last.line}}</span><span>{{last.line}}</span><span>{{last.line}}</span><span>{{last.line}}</span></div>
+  <button class="btn" data-reveal>{{nav.where}}</button>
+</section>
+</main>
+
+<footer class="foot-big es" id="footer">
+  <div class="fpics">
+    <img src="img/footer-studio.jpg" alt="" loading="lazy">
+    <img src="img/footer-terrace.jpg" srcset="img/footer-terrace-m.jpg 1000w, img/footer-terrace.jpg 1935w" sizes="50vw" alt="" loading="lazy">
+  </div>
+  <div class="fmark">{{WORDMARK}}</div>
+  <div class="fbase">
+    <p class="fblurb">{{footer.blurb}}</p>
+    <div class="fcols">{{FOOT_LINKS}}</div>
+  </div>
+</footer>
+
+<dialog class="side" id="canPanel" aria-labelledby="pName">
+  <div class="pbg" id="pbg"></div>
+  <div class="stage" id="stage" aria-label="Pictures"></div>
+  <button class="close" data-close>{{nav.close}}</button>
+  <div class="pcard">
+    <div class="top">{{WORDMARK}}<p class="label" id="pStatus"></p></div>
+    <h2 id="pName"></h2>
+    <p class="note" id="pNote"></p>
+    <p class="pline" id="pLine"></p>
+    <button class="btn" data-reveal>{{nav.where}}</button>
+    <p class="made">{{nav.made}}</p>
+    <dl class="rows" id="pRows"></dl>
+    <div class="pnav" id="pNav"></div>
+  </div>
+</dialog>
+
+<dialog class="side rv" id="reveal" aria-labelledby="rTitle">
+  <div class="pbg"></div>
+  <button class="close" data-close>{{nav.close}}</button>
+  <div class="pcard">
+    <div class="top">{{WORDMARK}}<p class="label">{{reveal.eyebrow}}</p></div>
+    <h2 id="rTitle">{{reveal.title}}</h2>
+    <p class="body">{{reveal.body}}</p>
+    <form id="rForm" novalidate>
+      <fieldset class="opts"><legend class="label">{{reveal.question}}</legend>{{OPTIONS}}</fieldset>
+      <div class="field"><label class="label" for="rEmail">{{reveal.email}}</label><input id="rEmail" type="email" autocomplete="email" required></div>
+      <p class="small">{{reveal.consent}}</p>
+      <button class="btn" type="submit" style="margin-top:20px;width:100%">{{reveal.submit}}</button>
+      <p class="msg" id="rMsg" role="status" data-done="{{reveal.done}}" data-error="{{reveal.error}}"></p>
+    </form>
+    <p class="small contact"><a href="mailto:clint@tonstudio.xyz">{{reveal.contact}}</a></p>
+  </div>
+</dialog>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/CustomEase.min.js"></script>
+<script src="js/dock.js"></script>
+<script>
+{
+const CANS={{CANS_JSON}};
+const L={{LABELS_JSON}};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.WB_EVENTS=[];const track=(event,props)=>WB_EVENTS.push({event,props,at:Date.now()});
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Nav: the dock shows after the fold and hides for the footer (js/dock.js) */
+const nav=window.WBNav||{open(){},close(){},show(){},isOpen:()=>false};
+$('#mobMenu').addEventListener('click',()=>nav.open());
+const navState=()=>{const nearEnd=scrollY+innerHeight>document.documentElement.scrollHeight-innerHeight*.6;
+  if(!nav.isOpen())nav.show(scrollY>innerHeight*.85&&!nearEnd)};
+
+/* Hero stills */
+const slides=$$('.slide');let si=0;
+if(!reduce)setInterval(()=>{slides[si].classList.remove('on');si=(si+1)%slides.length;slides[si].classList.add('on')},6000);
+
+/* The idea: pictures drift */
+const tiles=$$('.tile');
+const drift=()=>{for(const t of tiles){const r=t.parentElement.getBoundingClientRect();const d=(r.top+r.height/2-innerHeight/2);t.style.transform=`translateY(${d*parseFloat(t.dataset.speed)}px)`}};
+
+/* The stack: the card opens on the can, the can leaves, then five pictures */
+const ingr=$('#stack'),card=$('#card'),intro=$('#intro'),chaps=$$('.chap'),sbgs=$$('.sbg'),bars=$$('.progress i'),canImgs=$$('#bigcan img:not(.sizer)'),bigcan=$('#bigcan');
+let last=-2,ci=0;
+if(!reduce)setInterval(()=>{if(bigcan.classList.contains('gone'))return;canImgs[ci].classList.remove('on');ci=(ci+1)%4;canImgs[ci].classList.add('on')},800);
+const stack=()=>{const r=ingr.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+  const open=Math.min(1,p/.1);card.style.setProperty('--ins',(16*(1-open)).toFixed(2)+'%');
+  const i=p<.22?-1:Math.min(4,Math.floor((p-.22)/.156));
+  intro.style.opacity=i<0?Math.max(0,(open-.85)/.15):0;intro.style.translate=i<0?'0 0':'0 -30px';
+  if(i!==last){last=i;chaps.forEach((c,k)=>c.classList.toggle('on',k===i));bigcan.classList.toggle('gone',i>=0);
+    const b=Math.max(0,i);sbgs.forEach((s,k)=>s.classList.toggle('on',k===b));bars.forEach((x,k)=>x.classList.toggle('on',k<=i))}};
+
+/* Seltzers: hover for the flavour, click to explore */
+const selt=$('#seltzers'),follow=$('#follow'),dimgs=$$('.dimg'),fcans=$$('.fcan');
+let hot=null,cut=null,mx=0,my=0,fx=0,fy=0;
+const showCut=(id,k)=>dimgs.forEach(d=>d.classList.toggle('on',d.dataset.can===id&&+d.dataset.k===k));
+const hover=id=>{if(hot===id)return;hot=id;clearInterval(cut);
+  $$('.can-name').forEach(b=>b.classList.toggle('hot',b.dataset.can===id));selt.classList.toggle('hovering',!!id);
+  fcans.forEach(f=>f.classList.toggle('on',f.dataset.can===id));
+  if(!id){showCut(null,0);return}let k=1;showCut(id,k);track('flavour_hover',{can:id});
+  if(!reduce)cut=setInterval(()=>{k=k%3+1;showCut(id,k)},1100)};
+$$('.can-name').forEach(b=>{b.addEventListener('mouseenter',()=>hover(b.dataset.can));b.addEventListener('focus',()=>hover(b.dataset.can));b.addEventListener('click',()=>openCan(b.dataset.can))});
+$('#seltzers ul').addEventListener('mouseleave',()=>hover(null));
+selt.addEventListener('mousemove',ev=>{const r=selt.getBoundingClientRect();mx=ev.clientX-r.left;my=ev.clientY-r.top});
+const loop=()=>{fx+=(mx-fx)*.12;fy+=(my-fy)*.12;follow.style.transform=`translate(${fx+40}px,${fy-follow.offsetHeight*.55}px) rotate(${(mx-fx)*.04}deg)`;requestAnimationFrame(loop)};
+if(matchMedia('(pointer:fine)').matches&&!reduce)loop();
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){dimgs.forEach(d=>d.loading='eager');o.disconnect()}},{rootMargin:'800px'}).observe(selt);
+
+/* Flavour names: offset evenly, each on one line, with room for Explore */
+const lis=$$('#seltzers ul li');
+/* a staircase: left edges stepped evenly from the left edge, the last name ending with room for Explore */
+const placeCans=()=>{const wide=innerWidth>760,W=$('#seltzers ul').clientWidth,n=lis.length;
+  lis.forEach(li=>li.style.setProperty('--off','0px'));if(!wide||n<2)return;
+  const ws=lis.map(li=>li.querySelector('.cn').offsetWidth+16);
+  const step=Math.max(0,Math.min(...ws.slice(1).map((w,k)=>(W-w-190)/(k+1))));
+  lis.forEach((li,k)=>li.style.setProperty('--off',(step*k)+'px'))};
+placeCans();document.fonts&&document.fonts.ready.then(placeCans);addEventListener('resize',placeCans);
+
+/* In the studio: the row moves sideways as you scroll */
+const studio=$('#studio'),reel=$('#reel');let over=0;
+const sizeStudio=()=>{over=Math.max(0,reel.scrollWidth-innerWidth);studio.style.height=(innerHeight+over)+'px'};
+const slideStudio=()=>{const r=studio.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/Math.max(1,over)));reel.style.transform=`translateX(${-p*over}px)`};
+$$('#reel img').forEach(im=>im.addEventListener('load',sizeStudio));
+
+/* Can panel */
+const panel=$('#canPanel');let spin=null,cur=0,total=1,openId=null;
+const go=i=>{cur=(i+total)%total;panel.classList.toggle('posters',cur>0);$$('#stage .sl').forEach(s=>s.classList.toggle('on',+s.dataset.i===cur));
+  $$('#stage .th').forEach(b=>b.classList.toggle('on',+b.dataset.i===cur));const a=$('#stage .th.on');if(a)a.scrollIntoView({block:'nearest',inline:'nearest'});track('panel_picture',{i:cur})};
+panel.addEventListener('keydown',ev=>{if(ev.target.tagName==='INPUT')return;if(ev.key==='ArrowRight'){ev.preventDefault();go(cur+1)}if(ev.key==='ArrowLeft'){ev.preventDefault();go(cur-1)}});
+let tx=null;panel.addEventListener('touchstart',ev=>{if(ev.target.closest('#stage'))tx=ev.touches[0].clientX},{passive:true});
+panel.addEventListener('touchend',ev=>{if(tx===null)return;const d=ev.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>40)go(cur+(d<0?1:-1))});
+function openCan(id){const c=CANS[id];if(!c)return;openId=id;
+  $('#pName').textContent=c.name;$('#pNote').textContent=c.note;$('#pLine').textContent=c.line;$('#pStatus').textContent=c.status||L.groups.product;
+  $('#pbg').style.setProperty('--t1',c.tint[0]);$('#pbg').style.setProperty('--t2',c.tint[1]);
+  const B=L.lab,rows=[[B.flavour,c.flavour],[B.tastes,c.tastes],[B.drink,c.drink],[B.stack,L.stack],[B.size,L.size],[B.info,L.info]];
+  $('#pRows').innerHTML=rows.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
+  const o=L.order,k=o.indexOf(id),pv=CANS[o[(k-1+o.length)%o.length]],nx=CANS[o[(k+1)%o.length]];
+  $('#pNav').innerHTML=`<button data-go="${pv.id}"><span class="label">← ${esc(L.prev)}</span><b>${esc(pv.name)}</b></button><button data-go="${nx.id}"><span class="label">${esc(L.next)} →</span><b>${esc(nx.name)}</b></button>`;
+  $$('#pNav button').forEach(b=>b.addEventListener('click',()=>{openCan(b.dataset.go);panel.querySelector('.pcard').scrollTop=0}));
+  const G=L.groups,slides=[{kind:'can'},{kind:'pour',name:G.pour,line:c.serve,img:`img/pour-${id}.jpg`}]
+    .concat(c.dusk.map((n,j)=>({kind:'dusk',name:n,line:L.flavourLines[n]||'',img:`img/dusk-${id}-${j+1}.jpg`})),
+            L.stackItems.map(s=>({kind:'stack',name:s.name,line:s.line,img:`img/${s.img}.jpg`})));
+  const slideHtml=(s,i)=>s.kind==='can'
+    ?`<div class="sl on" data-i="${i}"><div class="spin">${[1,2,3,4].map(n=>`<img src="img/can-${id}-${n}.webp" alt="${n===1?esc(c.name)+' can':''}"${n===1?' class="on"':''}>`).join('')}</div><div class="cap"><p class="label">${esc(G.product)}</p><h3>${esc(c.name)}</h3></div></div>`
+    :`<div class="sl" data-i="${i}"><figure class="poster"><img src="${s.img}" alt="${esc(s.name)}" loading="lazy"><figcaption class="ptext"><h3${s.kind==='pour'?' class="sc"':''}>${esc(s.name)}</h3>${s.line?`<p>${esc(s.line)}</p>`:''}</figcaption></figure></div>`;
+  const th=(s,i)=>`<button class="th${s.kind==='can'?' canth':''}${i?'':' on'}" data-i="${i}" aria-label="${esc(s.kind==='can'?c.name+' can':s.name)}"><img src="${s.kind==='can'?`img/can-${id}-1.webp`:s.img}" alt="" loading="lazy"></button>`;
+  $('#stage').innerHTML=slides.map(slideHtml).join('')+`<div class="thumbs"><div class="tg"><p class="label">${esc(c.name)}</p><div class="row">${slides.map((s,i)=>s.kind!=='stack'?th(s,i):'').join('')}</div></div><div class="tg"><p class="label">${esc(G.stack)}</p><div class="row">${slides.map((s,i)=>s.kind==='stack'?th(s,i):'').join('')}</div></div></div>`;
+  cur=0;total=slides.length;panel.classList.remove('posters');
+  $$('#stage .th').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i)));
+  clearInterval(spin);if(!reduce){let n=0;const ims=$$('#stage .spin img');spin=setInterval(()=>{ims[n].classList.remove('on');n=(n+1)%4;ims[n].classList.add('on')},700)}
+  if(!panel.open)panel.showModal();track('can_open',{can:id})}
+panel.addEventListener('close',()=>clearInterval(spin));
+$$('[data-open]').forEach(b=>b.addEventListener('click',()=>openCan(b.dataset.open)));
+if(/^#can-/.test(location.hash))setTimeout(()=>openCan(location.hash.slice(5)),300);
+if(location.hash==='#where')setTimeout(()=>$('[data-reveal]').click(),300);
+
+/* Where to buy */
+const rv=$('#reveal'),form=$('#rForm'),msg=$('#rMsg');
+$$('[data-reveal]').forEach(b=>b.addEventListener('click',ev=>{ev&&ev.preventDefault();if(panel.open)panel.close();nav.close();msg.textContent='';rv.showModal();track('where_to_buy',{})}));
+$$('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+$$('dialog').forEach(d=>d.addEventListener('click',ev=>{if(ev.target.classList.contains('pbg'))d.close()}));
+form.addEventListener('submit',ev=>{ev.preventDefault();const em=$('#rEmail').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.textContent=msg.dataset.error;return}
+  track('signup',{who:form.who.value});msg.textContent=msg.dataset.done});
+
+/* Sample reviews */
+const qs=$$('.q'),ds=$$('.dot');let qi=0,qt;
+const showQ=i=>{qi=i;qs.forEach((q,k)=>q.classList.toggle('on',k===i));ds.forEach((d,k)=>d.classList.toggle('on',k===i))};
+ds.forEach((d,k)=>d.addEventListener('click',()=>{showQ(k);clearInterval(qt)}));
+if(!reduce)qt=setInterval(()=>showQ((qi+1)%qs.length),6500);
+
+const frame=()=>{navState();drift();stack();slideStudio()};
+addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});
+addEventListener('resize',()=>{sizeStudio();frame()});sizeStudio();frame();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The system · Wildbark (demo brand)</title>
+<meta name="description" content="{{footer.demo}}">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://wildbark.world/system.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wildbark.world/system.html">
+<meta property="og:title" content="Wildbark · Ideas Seltzer (demo brand)">
+<meta property="og:description" content="{{footer.demo}}">
+<meta property="og:image" content="https://wildbark.world/img/hero-crit.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Filled from the Wildbark kit, version {{KIT_VERSION}}. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{DOCK}}
+<main id="main">
+<section class="sys-hero only" aria-label="{{nav.system}}">
+  <header class="tophead">
+    <nav aria-label="Sections">{{LINKS_OUT}}</nav>
+    <a class="home" href="index.html" aria-label="Wildbark, home">{{WORDMARK}}</a>
+    <nav class="r" aria-label="More"><a href="system.html" aria-current="page">{{nav.system}}</a><a href="index.html#where">{{nav.where}}</a></nav>
+    <button class="mob" id="mobMenu">{{nav.menu}}</button>
+  </header>
+  <h1>{{system.title}}</h1>
+  <p>{{system.support}}</p>
+  <div class="links"><a class="btn" href="https://www.ton-studio.xyz/systems" target="_blank" rel="noopener">{{system.learn}}</a><a class="btn ghost" href="index.html">{{system.back}}</a></div>
+  <div class="foot-row"><p class="label">{{footer.demo}}</p><p class="label"><a href="mailto:clint@tonstudio.xyz">clint@tonstudio.xyz</a></p></div>
+</section>
+</main>
+<script src="js/gsap.min.js"></script>
+<script src="js/CustomEase.min.js"></script>
+<script src="js/dock.js"></script>
+<script>
+document.getElementById('mobMenu').addEventListener('click',()=>window.WBNav&&WBNav.open());
+</script>
+</body>
+</html>

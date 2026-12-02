@@ -1,0 +1,908 @@
+{
+  "_note": "Every line says where it comes from. kit:<file> lines must match the kit word for word or the build stops. new lines are drafts for Clint to sign off.",
+  "nav": {
+    "where": {
+      "t": "Where to buy",
+      "src": "new"
+    },
+    "menu": {
+      "t": "Menu",
+      "src": "new"
+    },
+    "close": {
+      "t": "Close",
+      "src": "new"
+    },
+    "system": {
+      "t": "The system",
+      "src": "new"
+    },
+    "system_id": "system",
+    "links": [
+      {
+        "id": "idea",
+        "t": "The idea",
+        "src": "new"
+      },
+      {
+        "id": "stack",
+        "t": "The stack",
+        "src": "new"
+      },
+      {
+        "id": "seltzers",
+        "t": "Seltzers",
+        "src": "new"
+      },
+      {
+        "id": "studio",
+        "t": "In the studio",
+        "src": "new"
+      }
+    ],
+    "made": {
+      "t": "Not on sale. Wildbark is a made-up brand.",
+      "src": "new"
+    }
+  },
+  "hero": {
+    "title": {
+      "t": "A different kind of energy.",
+      "src": "kit:foundations/voice/messaging.md",
+      "em": "different"
+    },
+    "support": {
+      "t": "Wildbark makes Ideas Seltzer: a non-alcoholic sparkling stack for people who think for a living.",
+      "src": "kit:foundations/voice/messaging.md"
+    },
+    "link": {
+      "t": "Discover the idea",
+      "src": "new"
+    }
+  },
+  "philosophy": {
+    "one": {
+      "t": "Not an energy drink. A creative energy drink.",
+      "src": "kit:foundations/voice/messaging.md",
+      "em": "creative"
+    },
+    "one_p": {
+      "t": "Most drinks are for winding up or winding down. This one is for the bit in between.",
+      "src": "kit:foundations/voice/messaging.md"
+    },
+    "two": {
+      "t": "A sparkling stack for people who think for a living.",
+      "src": "kit:foundations/voice/messaging.md",
+      "em": "think"
+    },
+    "two_p": {
+      "t": "We made a seltzer with five ingredients built for creative energy. Not too sweet. Ultra low cal.",
+      "src": "kit:foundations/voice/messaging.md"
+    }
+  },
+  "ingredients": {
+    "title": {
+      "t": "We read the research, asked the studio what worked, and built our own stack.",
+      "src": "new",
+      "em": "our own"
+    },
+    "of": {
+      "t": "The stack",
+      "src": "new"
+    },
+    "items": [
+      {
+        "name": "Pine Bark",
+        "img": "stack-pine-bark",
+        "line": {
+          "t": "Maritime Pine Bark. Studied for memory and clearer thinking.",
+          "src": "kit:foundations/voice/claims.md"
+        }
+      },
+      {
+        "name": "Lion's Mane",
+        "img": "stack-lions-mane",
+        "line": {
+          "t": "A mushroom early studies link to better memory and mood.",
+          "src": "kit:foundations/voice/claims.md"
+        }
+      },
+      {
+        "name": "Creatine",
+        "img": "stack-creatine",
+        "line": {
+          "t": "Best known in the gym. Early studies link it to clearer thinking.",
+          "src": "kit:foundations/voice/claims.md"
+        }
+      },
+      {
+        "name": "Taurine",
+        "img": "stack-taurine",
+        "line": {
+          "t": "An amino acid the body makes on its own, also found in seafood.",
+          "src": "kit:foundations/voice/claims.md"
+        }
+      },
+      {
+        "name": "L-Theanine",
+        "img": "stack-l-theanine",
+        "line": {
+          "t": "An amino acid first found in green tea leaves.",
+          "src": "kit:foundations/voice/claims.md"
+        }
+      }
+    ],
+    "support": {
+      "t": "Five ingredients, built for creative energy. Tested on a lot of ideas.",
+      "src": "new"
+    }
+  },
+  "seltzers": {
+    "title": {
+      "t": "Choose your flavour.",
+      "src": "new"
+    },
+    "hint": {
+      "t": "Hover for the flavour. Click to explore the can.",
+      "src": "new"
+    },
+    "labels": {
+      "flavour": {
+        "t": "Flavour",
+        "src": "new"
+      },
+      "tastes": {
+        "t": "How it tastes",
+        "src": "new"
+      },
+      "drink": {
+        "t": "Drink it",
+        "src": "new"
+      },
+      "stack": {
+        "t": "The stack",
+        "src": "new"
+      },
+      "size": {
+        "t": "Size",
+        "src": "new"
+      },
+      "info": {
+        "t": "Info",
+        "src": "new"
+      }
+    },
+    "stack": {
+      "t": "With Pine Bark, Lion's Mane, Creatine, Taurine and L-Theanine",
+      "src": "kit:foundations/voice/claims.md"
+    },
+    "size": {
+      "t": "250ml",
+      "src": "kit:foundations/voice/claims.md"
+    },
+    "info": [
+      {
+        "t": "Non-alcoholic",
+        "src": "kit:foundations/voice/claims.md"
+      },
+      {
+        "t": "Ultra low cal",
+        "src": "kit:foundations/voice/claims.md"
+      },
+      {
+        "t": "Not too sweet",
+        "src": "kit:foundations/voice/claims.md"
+      },
+      {
+        "t": "Made with native Australian botanicals",
+        "src": "kit:foundations/voice/claims.md"
+      }
+    ],
+    "rosella_note": {
+      "t": "New on 18 January 2027",
+      "src": "kit:foundations/voice/claims.md"
+    },
+    "cans": [
+      {
+        "id": "fl",
+        "name": "Finger Lime",
+        "tint": [
+          "#5e7f57",
+          "#1f2e1c"
+        ],
+        "dusk": [
+          "Finger Lime",
+          "Ginger",
+          "Davidson Plum"
+        ],
+        "fruit": "Finger Lime"
+      },
+      {
+        "id": "bc",
+        "name": "Black Cherry",
+        "tint": [
+          "#7a3e46",
+          "#2a1215"
+        ],
+        "dusk": [
+          "Black Cherry",
+          "Vanilla",
+          "Pepper Berry"
+        ],
+        "fruit": "Black Cherry"
+      },
+      {
+        "id": "yu",
+        "name": "Yuzu",
+        "tint": [
+          "#e2cb6a",
+          "#8a7024"
+        ],
+        "dusk": [
+          "Yuzu",
+          "Pink Grapefruit",
+          "Lemon Myrtle"
+        ],
+        "fruit": "Yuzu"
+      },
+      {
+        "id": "ro",
+        "name": "Rosella",
+        "tint": [
+          "#be4a3c",
+          "#4a1510"
+        ],
+        "dusk": [
+          "Rosella",
+          "Blood Orange",
+          "Jalapeño"
+        ],
+        "fruit": "Rosella"
+      }
+    ],
+    "groups": {
+      "can": {
+        "t": "The can",
+        "src": "new"
+      },
+      "stack": {
+        "t": "The stack",
+        "src": "new"
+      },
+      "dusk": {
+        "t": "at dusk",
+        "src": "new"
+      },
+      "pour": {
+        "t": "The serve",
+        "src": "new"
+      },
+      "product": {
+        "t": "Ideas Seltzer",
+        "src": "kit:foundations/voice/messaging.md"
+      }
+    },
+    "flavour_lines": [
+      {
+        "name": "Finger Lime",
+        "t": "A native rainforest lime full of pearls that pop. We use it for its sharp acid.",
+        "src": "kit:foundations/voice/claims.md"
+      },
+      {
+        "name": "Ginger",
+        "t": "Long used to settle the stomach. We use it for its heat.",
+        "src": "kit:foundations/voice/claims.md"
+      },
+      {
+        "name": "Davidson Plum",
+        "t": "A native rainforest plum, rich in anthocyanins. We use it for its tart finish.",
+        "src": "kit:foundations/voice/claims.md"
+      }
+    ],
+    "explore": {
+      "t": "Explore",
+      "src": "new"
+    },
+    "prev": {
+      "t": "Previous flavour",
+      "src": "new"
+    },
+    "next": {
+      "t": "Next flavour",
+      "src": "new"
+    },
+    "serve": {
+      "t": "Over ice, with a freeze-dried {fruit} on the rim.",
+      "src": "new"
+    }
+  },
+  "studio": {
+    "title": {
+      "t": "What the studio is drinking.",
+      "src": "kit:foundations/voice/messaging.md",
+      "br": "is drinking"
+    },
+    "shots": [
+      "studio-architecture-model",
+      "studio-ceramicist-bench",
+      "studio-sculptor-limestone",
+      "studio-shark-over-the-desk",
+      "studio-graphic-studio-fan",
+      "studio-plans-on-the-table",
+      "studio-sculptor-basalt",
+      "studio-two-at-a-desk",
+      "studio-studio-fridge"
+    ]
+  },
+  "reviews": {
+    "note": {
+      "t": "Samples, written for the demo. No real customer said these.",
+      "src": "new"
+    },
+    "items": [
+      {
+        "q": {
+          "t": "Not too sweet, which is the whole point. Black Cherry has taken over my three o'clock.",
+          "src": "new"
+        },
+        "who": {
+          "t": "Interior designer, Fremantle",
+          "src": "new"
+        }
+      },
+      {
+        "q": {
+          "t": "Finger Lime tastes like it sounds. Sharp, then the ginger. The studio fridge is never full for long.",
+          "src": "new"
+        },
+        "who": {
+          "t": "Architect, Perth",
+          "src": "new"
+        }
+      },
+      {
+        "q": {
+          "t": "I bought it for the can. I keep buying it for the Yuzu.",
+          "src": "new"
+        },
+        "who": {
+          "t": "Graphic designer, Melbourne",
+          "src": "new"
+        }
+      },
+      {
+        "q": {
+          "t": "The only thing in the studio fridge that doesn't taste like an energy drink.",
+          "src": "new"
+        },
+        "who": {
+          "t": "Furniture maker, Hobart",
+          "src": "new"
+        }
+      }
+    ],
+    "label": {
+      "t": "Sample reviews",
+      "src": "new"
+    }
+  },
+  "faq": {
+    "eyebrow": {
+      "t": "Questions",
+      "src": "new"
+    },
+    "items": [
+      {
+        "q": {
+          "t": "Is it real?",
+          "src": "new"
+        },
+        "a": {
+          "t": "No. Wildbark is a made-up brand, built to show the system working. The cans, the pictures and every line here came out of one brand system.",
+          "src": "new"
+        }
+      },
+      {
+        "q": {
+          "t": "What's in it?",
+          "src": "new"
+        },
+        "a": {
+          "t": "Pine Bark, Lion's Mane, Creatine, Taurine and L-Theanine, in sparkling water with each can's own flavours. Not too sweet. Ultra low cal.",
+          "src": "new"
+        }
+      },
+      {
+        "q": {
+          "t": "Is it an energy drink?",
+          "src": "new"
+        },
+        "a": {
+          "t": "No. It's a non-alcoholic sparkling stack for people who think for a living.",
+          "src": "new"
+        }
+      },
+      {
+        "q": {
+          "t": "When do I drink it?",
+          "src": "new"
+        },
+        "a": {
+          "t": "Most drinks are for winding up or winding down. Each can says when it likes to be opened: Finger Lime at the start, Black Cherry over ice, slowly.",
+          "src": "new"
+        }
+      },
+      {
+        "q": {
+          "t": "Who made it?",
+          "src": "new"
+        },
+        "a": {
+          "t": "Clint Sutherland at TON Studio, a design studio in Perth. He made the brand up to show what a brand system can do. The drink doesn't exist. The system does.",
+          "src": "new"
+        }
+      },
+      {
+        "q": {
+          "t": "Where can I get it?",
+          "src": "new"
+        },
+        "a": {
+          "t": "Maybe one day in studio fridges, cafes and bottle shops. For now, nowhere.",
+          "src": "new"
+        }
+      }
+    ],
+    "cta": {
+      "line": {
+        "t": "Want a system like this for your brand?",
+        "src": "new"
+      },
+      "site": {
+        "t": "See TON Studio",
+        "src": "new"
+      },
+      "site_href": "https://www.ton-studio.xyz/systems",
+      "mail": {
+        "t": "clint@tonstudio.xyz",
+        "src": "new"
+      },
+      "mail_href": "mailto:clint@tonstudio.xyz"
+    }
+  },
+  "last": {
+    "line": {
+      "t": "Good ideas, lightly carbonated.",
+      "src": "kit:foundations/voice/messaging.md"
+    }
+  },
+  "footer": {
+    "demo": {
+      "t": "Wildbark is a made-up brand, built to show the system working.",
+      "src": "kit:foundations/voice/claims.md"
+    },
+    "since": {
+      "t": "Since 2026",
+      "src": "kit:foundations/voice/claims.md"
+    },
+    "groups": [
+      {
+        "t": {
+          "t": "The site",
+          "src": "new"
+        },
+        "links": [
+          {
+            "href": "index.html#idea",
+            "t": {
+              "t": "The idea",
+              "src": "new"
+            }
+          },
+          {
+            "href": "index.html#stack",
+            "t": {
+              "t": "The stack",
+              "src": "new"
+            }
+          },
+          {
+            "href": "index.html#seltzers",
+            "t": {
+              "t": "Seltzers",
+              "src": "new"
+            }
+          },
+          {
+            "href": "index.html#studio",
+            "t": {
+              "t": "In the studio",
+              "src": "new"
+            }
+          },
+          {
+            "href": "index.html#questions",
+            "t": {
+              "t": "Questions",
+              "src": "new"
+            }
+          }
+        ]
+      },
+      {
+        "t": {
+          "t": "The cans",
+          "src": "new"
+        },
+        "cans": true
+      },
+      {
+        "t": {
+          "t": "Behind it",
+          "src": "new"
+        },
+        "links": [
+          {
+            "href": "system.html",
+            "t": {
+              "t": "The system",
+              "src": "new"
+            }
+          },
+          {
+            "soon": true,
+            "t": {
+              "t": "The playbook",
+              "src": "new"
+            },
+            "note": {
+              "t": "Soon",
+              "src": "new"
+            }
+          },
+          {
+            "reveal": true,
+            "t": {
+              "t": "Where to buy",
+              "src": "new"
+            }
+          }
+        ]
+      }
+    ],
+    "blurb": {
+      "t": "Wildbark makes Ideas Seltzer: a non-alcoholic sparkling stack for people who think for a living. It was made for the bit between winding up and winding down, where most of the work gets done. It is also made up. TON Studio built Wildbark from one brand system, to show what that system can do.",
+      "src": "new"
+    }
+  },
+  "reveal": {
+    "eyebrow": {
+      "t": "Where to buy",
+      "src": "new"
+    },
+    "title": {
+      "t": "Nowhere. Yet.",
+      "src": "new"
+    },
+    "body": {
+      "t": "Wildbark is a brand invented by TON Studio to show what agentic branding can do. Every can, picture and line on this page comes from one brand system.",
+      "src": "new"
+    },
+    "question": {
+      "t": "Which one are you?",
+      "src": "new"
+    },
+    "options": [
+      {
+        "id": "drink",
+        "t": "I'd drink this",
+        "src": "new"
+      },
+      {
+        "id": "fund",
+        "t": "I'd fund this",
+        "src": "new"
+      },
+      {
+        "id": "system",
+        "t": "I want a system like this for my brand",
+        "src": "new"
+      }
+    ],
+    "email": {
+      "t": "Email",
+      "src": "new"
+    },
+    "consent": {
+      "t": "One email if Wildbark becomes real. Nothing else.",
+      "src": "new"
+    },
+    "submit": {
+      "t": "Count me in",
+      "src": "new"
+    },
+    "done": {
+      "t": "Preview only. Nothing was sent or saved.",
+      "src": "new"
+    },
+    "error": {
+      "t": "That email doesn't look right.",
+      "src": "new"
+    },
+    "contact": {
+      "t": "Want one for your brand? clint@tonstudio.xyz",
+      "src": "kit:foundations/voice/claims.md"
+    }
+  },
+  "system": {
+    "title": {
+      "t": "This brand was made by a system.",
+      "src": "new",
+      "em": "a system"
+    },
+    "support": {
+      "t": "Wildbark is a made-up drinks brand, built by TON Studio to show an agentic brand system working. Every can, picture and line on this site came from one kit, read by AI, finished by hand and signed off by a person.",
+      "src": "new"
+    },
+    "drift_h": {
+      "t": "Most brands drift.",
+      "src": "new"
+    },
+    "drift_p": {
+      "t": "A brand is sharpest at launch. Then every new agency, freelancer and tool shifts it a little, until it needs a rebrand. A brand system works the other way: it grows the brand with every job.",
+      "src": "new"
+    },
+    "flow_h": {
+      "t": "One source, many surfaces, one sign-off.",
+      "src": "new"
+    },
+    "flow_p": {
+      "t": "The kit holds every decision, every tool reads from it, and each job goes to the surface that suits it.",
+      "src": "new"
+    },
+    "flow": {
+      "source": [
+        "Source",
+        "Brand kit in GitHub",
+        "Every decision, written once"
+      ],
+      "hub": [
+        "Connect",
+        "One hub",
+        "MCP and skills, read by all"
+      ],
+      "make": [
+        [
+          "Make",
+          "Figma canvas",
+          "Identity, packaging, decks"
+        ],
+        [
+          "Make",
+          "Code canvas",
+          "Web pages, like this one"
+        ],
+        [
+          "Make",
+          "Generative",
+          "Imagery and motion"
+        ],
+        [
+          "Make",
+          "Self-serve",
+          "Content for client teams"
+        ]
+      ],
+      "check": [
+        "Check",
+        "Audit and sign-off",
+        "Checked against the kit"
+      ],
+      "loop": "Decisions go back to the kit, never into a tool"
+    },
+    "kit_h": {
+      "t": "What's in the kit",
+      "src": "new"
+    },
+    "kit_p": {
+      "t": "Every decision, written down once, in plain words. People read it as a playbook. Tools read it as files.",
+      "src": "new"
+    },
+    "parts": [
+      {
+        "n": {
+          "t": "The playbook",
+          "src": "new"
+        },
+        "for": {
+          "t": "For people",
+          "src": "new"
+        },
+        "p": {
+          "t": "Story, voice and visual rules, laid out to browse.",
+          "src": "new"
+        }
+      },
+      {
+        "n": {
+          "t": "The kit, in your files",
+          "src": "new"
+        },
+        "for": {
+          "t": "For tools",
+          "src": "new"
+        },
+        "p": {
+          "t": "The same decisions as plain-text files, ready for any AI tool.",
+          "src": "new"
+        }
+      },
+      {
+        "n": {
+          "t": "The listening loop",
+          "src": "new"
+        },
+        "for": {
+          "t": "Kept current",
+          "src": "new"
+        },
+        "p": {
+          "t": "Listen, spot, build, log. Good new work goes back in as a decision.",
+          "src": "new"
+        }
+      }
+    ],
+    "lists": [
+      {
+        "h": {
+          "t": "The kit",
+          "src": "new"
+        },
+        "items": [
+          "Story",
+          "Voice",
+          "Visual",
+          "Launch",
+          "System"
+        ]
+      },
+      {
+        "h": {
+          "t": "Your AI",
+          "src": "new"
+        },
+        "items": [
+          "Claude",
+          "ChatGPT",
+          "Gemini"
+        ]
+      },
+      {
+        "h": {
+          "t": "Work surfaces",
+          "src": "new"
+        },
+        "items": [
+          "Figma",
+          "Flora",
+          "Adobe",
+          "Affinity",
+          "Canva"
+        ]
+      },
+      {
+        "h": {
+          "t": "What it makes",
+          "src": "new"
+        },
+        "items": [
+          "Cans",
+          "Packs",
+          "Ads",
+          "Social",
+          "Emails",
+          "Decks",
+          "Web"
+        ]
+      }
+    ],
+    "kit_close": {
+      "t": "The kit lives in your own files and works on whichever platform comes next.",
+      "src": "new"
+    },
+    "proof_h": {
+      "t": "The proof is on this page",
+      "src": "new"
+    },
+    "proof_p": {
+      "t": "When this site builds, {KIT_COUNT} of its lines are checked word for word against the Wildbark kit. If one doesn't match, the build stops. The four cans are read from one range file, so a new tasting note there changes this site the next time it builds.",
+      "src": "new"
+    },
+    "how_h": {
+      "t": "How it plugs into a studio.",
+      "src": "new"
+    },
+    "how_p": {
+      "t": "Your brand decisions, written down once, in plain words. Your tools read them before they make anything.",
+      "src": "new"
+    },
+    "steps": [
+      {
+        "n": {
+          "t": "Workshop",
+          "src": "new"
+        },
+        "m": {
+          "t": "Every question answered",
+          "src": "new"
+        },
+        "p": {
+          "t": "A guided workshop asks the questions that matter. Gaps are flagged, never guessed.",
+          "src": "new"
+        }
+      },
+      {
+        "n": {
+          "t": "Kit",
+          "src": "new"
+        },
+        "m": {
+          "t": "One source, signed off",
+          "src": "new"
+        },
+        "p": {
+          "t": "Answers and rules are written as plain files. Each rule carries its reason, so it works on new jobs.",
+          "src": "new"
+        }
+      },
+      {
+        "n": {
+          "t": "Plug in",
+          "src": "new"
+        },
+        "m": {
+          "t": "Your tools read the brand",
+          "src": "new"
+        },
+        "p": {
+          "t": "The kit is connected to each tool, then a fresh tool makes something, unbriefed.",
+          "src": "new"
+        }
+      },
+      {
+        "n": {
+          "t": "Run and grow",
+          "src": "new"
+        },
+        "m": {
+          "t": "The studio runs it alone",
+          "src": "new"
+        },
+        "p": {
+          "t": "Your team designs by hand, the kit fills and checks. Good new work goes back in.",
+          "src": "new"
+        }
+      }
+    ],
+    "cta_h": {
+      "t": "Want one for your brand?",
+      "src": "new"
+    },
+    "cta_p": {
+      "t": "Wildbark is the worked example. The real thing lives at TON Studio.",
+      "src": "new"
+    },
+    "learn": {
+      "t": "See TON Studio systems",
+      "src": "new"
+    },
+    "call": {
+      "t": "Book a call",
+      "src": "new"
+    },
+    "back": {
+      "t": "Back to Wildbark",
+      "src": "new"
+    }
+  }
+}

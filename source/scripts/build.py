@@ -237,6 +237,9 @@ blocks = {
 shutil.copy(ROOT / "src/style.css", ROOT / "site/style.css")
 (ROOT / "site/js").mkdir(exist_ok=True)
 shutil.copy(ROOT / "src/dock.js", ROOT / "site/js/dock.js")
+shutil.copytree(ROOT / "src/icons", ROOT / "site/icons", dirs_exist_ok=True)
+shutil.copy(ROOT / "src/icons/favicon.ico", ROOT / "site/favicon.ico")
+shutil.copy(ROOT / "src/site.webmanifest", ROOT / "site/site.webmanifest")
 for page in ("index", "system"):
     out = (ROOT / f"src/{page}.html").read_text()
     out = out.replace("{{FOOT_LINKS}}", foot_links(page)).replace("{{DOCK}}", dock(page))

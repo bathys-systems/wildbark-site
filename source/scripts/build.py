@@ -102,9 +102,17 @@ chapters = "".join(
     for i, it in enumerate(I["items"]))
 stack_bgs = "".join(f'<img class="sbg{" on" if i == 0 else ""}" src="img/{it["img"]}.jpg" alt="" data-i="{i}"{"" if i == 0 else " loading=\"lazy\""}>'
                     for i, it in enumerate(I["items"]))
+def marquee(c):
+    """The can's tasting note, word for word from range.md, run as a loop under its name."""
+    note = e(c["note"].rstrip("."))
+    run = "".join(f'<span>{note}</span><i aria-hidden="true">\u2022</i>' for _ in range(4))
+    return f'<div class="tn" aria-hidden="true"><div class="tnrun">{run}{run}</div></div>'
+
+
 can_list = "".join(
     f'<li><button class="can-name" data-can="{c["id"]}" aria-haspopup="dialog"><span class="cn">{e(c["name"])}</span>'
-    + f'<span class="explore"><span>{e(S["explore"]["t"])}</span><i aria-hidden="true">→</i></span></button></li>' for c in cans)
+    + f'<span class="explore"><span>{e(S["explore"]["t"])}</span><i aria-hidden="true">→</i></span></button>'
+    + marquee(c) + '</li>' for c in cans)
 dusk_imgs = "".join(f'<img class="dimg" src="img/dusk-{c["id"]}-{k}.jpg" alt="" data-can="{c["id"]}" data-k="{k}" loading="lazy">'
                     for c in cans for k in (1, 2, 3))
 follow_cans = "".join(f'<img class="fcan" src="img/can-{c["id"]}-1.webp" alt="" data-can="{c["id"]}">' for c in cans)

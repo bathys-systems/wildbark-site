@@ -199,7 +199,7 @@ const selt=$('#seltzers'),follow=$('#follow'),dimgs=$$('.dimg'),fcans=$$('.fcan'
 let hot=null,cut=null,mx=0,my=0,fx=0,fy=0;
 const showCut=(id,k)=>dimgs.forEach(d=>d.classList.toggle('on',d.dataset.can===id&&+d.dataset.k===k));
 const hover=id=>{if(hot===id)return;hot=id;clearInterval(cut);
-  $$('.can-name').forEach(b=>b.classList.toggle('hot',b.dataset.can===id));selt.classList.toggle('hovering',!!id);
+  $$('.can-name').forEach(b=>{const on=b.dataset.can===id;b.classList.toggle('hot',on);b.parentElement.classList.toggle('hotli',on)});selt.classList.toggle('hovering',!!id);
   fcans.forEach(f=>f.classList.toggle('on',f.dataset.can===id));
   if(!id){showCut(null,0);return}let k=1;showCut(id,k);track('flavour_hover',{can:id});
   if(!reduce)cut=setInterval(()=>{k=k%3+1;showCut(id,k)},1100)};

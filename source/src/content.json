@@ -297,6 +297,51 @@
         "name": "Davidson Plum",
         "t": "A native rainforest plum, rich in anthocyanins. We use it for its tart finish.",
         "src": "kit:foundations/voice/claims.md"
+      },
+      {
+        "name": "Black Cherry",
+        "t": "A dark, sweet cherry with a sour edge. We use it for its depth.",
+        "src": "kit:foundations/voice/claims.md"
+      },
+      {
+        "name": "Vanilla",
+        "t": "The cured pod of a climbing orchid. We use it for its soft finish.",
+        "src": "kit:foundations/voice/claims.md"
+      },
+      {
+        "name": "Pepper Berry",
+        "t": "A native Tasmanian berry with a slow, peppery heat. We use it for its warmth.",
+        "src": "kit:foundations/voice/claims.md"
+      },
+      {
+        "name": "Yuzu",
+        "t": "A Japanese citrus prized by chefs for its fragrant zest. We use it for its perfume.",
+        "src": "kit:foundations/voice/claims.md"
+      },
+      {
+        "name": "Pink Grapefruit",
+        "t": "A bittersweet citrus first recorded in Barbados in the 1700s. We use it for its bitter edge.",
+        "src": "kit:foundations/voice/claims.md"
+      },
+      {
+        "name": "Lemon Myrtle",
+        "t": "A native rainforest leaf that smells more of lemon than lemons do. We use it for its bright top note.",
+        "src": "kit:foundations/voice/claims.md"
+      },
+      {
+        "name": "Rosella",
+        "t": "The deep red calyx of a hibiscus, long made into jam in northern Australia. We use it for its tart, berry note.",
+        "src": "kit:foundations/voice/claims.md"
+      },
+      {
+        "name": "Blood Orange",
+        "t": "An orange with crimson flesh, best known from Sicily. We use it for its sweetness.",
+        "src": "kit:foundations/voice/claims.md"
+      },
+      {
+        "name": "Jalapeño",
+        "t": "A Mexican chilli named after the city of Xalapa. We use it for its late heat.",
+        "src": "kit:foundations/voice/claims.md"
       }
     ],
     "explore": {

@@ -489,3 +489,18 @@ dialog.side[open]{animation:fade .45s ease}
 .bigcan{aspect-ratio:640/1113;width:auto}
 .bigcan img{left:0;top:0;width:100%;height:100%;translate:none;object-fit:contain}
 .bigcan .sizer{display:none}
+/* 3 Dec: the floating can is sized by height, so every render (Finger Lime's is a different shape) stands the same height */
+.follow{width:auto;height:clamp(380px,38vw,640px)}
+.fcan{height:100%;width:auto}
+/* 3 Dec: hovering a flavour opens its tasting note as a marquee under the name, pushing the others down */
+.selt .tn{height:0;overflow:hidden;opacity:0;transition:height .6s var(--ease),opacity .45s;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.selt li.hotli .tn{height:clamp(52px,4.4vw,80px);opacity:1}
+.selt .tn .tnrun{display:inline-flex;align-items:center;gap:0;white-space:nowrap;animation:tnrun 36s linear infinite;
+  font:italic 400 clamp(22px,2.3vw,38px)/1 var(--serif);text-transform:lowercase;color:var(--sap);padding-top:clamp(10px,1vw,18px)}
+.selt .tn .tnrun span{padding:0 .6em}
+.selt .tn .tnrun i{font-style:normal;font-size:.5em;opacity:.7}
+.selt li:not(.hotli) .tn .track{animation-play-state:paused}
+@keyframes tnrun{to{transform:translateX(-50%)}}
+@media (max-width:760px),(hover:none){.selt .tn{display:none}}
+@media (prefers-reduced-motion:reduce){.selt .tn .tnrun{animation:none}}

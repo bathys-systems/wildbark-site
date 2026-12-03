@@ -89,26 +89,36 @@
     upd();
   }
 
-  // type tester
+  // type tester: face and size only; line height and tracking come from the saved style
   const tst = $('[data-tester]');
   if (tst) {
-    const out = $('[data-out]', tst), st = { face: 'serif', size: 96, lh: 98, tr: -3 }, def = { ...st };
-    const apply = () => {
+    const STY = JSON.parse($('[data-styles]', tst).textContent), out = $('[data-out]', tst), sizes = $('[data-sizes]', tst);
+    let face = 'serif', cur = null;
+    const apply = st => {
+      cur = st;
       out.style.fontFamily = st.face === 'serif' ? 'var(--serif)' : 'var(--sans)';
-      out.style.fontWeight = st.face === 'serif' ? 400 : 500;
-      out.style.fontSize = `clamp(14px, ${st.size / 14}vw, ${st.size}px)`;
+      out.style.fontWeight = st.w;
+      out.style.fontSize = `clamp(14px, ${(st.size / 14).toFixed(2)}vw, ${st.size}px)`;
       out.style.lineHeight = st.lh / 100; out.style.letterSpacing = st.tr / 100 + 'em';
-      ['size', 'lh', 'tr'].forEach(k => { $(`[data-k=${k}]`, tst).value = st[k]; $(`[data-o=${k}]`, tst).textContent = st[k]; });
+      out.style.textTransform = st.caps ? 'uppercase' : 'none';
+      $('[data-spec]', tst).innerHTML = `<b>${st.n}</b> ${st.size} / ${st.lh}% / ${st.tr > 0 ? '+' : ''}${st.tr}%<span>${st.use}</span>`;
       $$('[data-face]', tst).forEach(b => b.setAttribute('aria-pressed', b.dataset.face === st.face));
+      $$('button', sizes).forEach(b => b.setAttribute('aria-pressed', b.dataset.n === st.n));
     };
-    $$('[data-k]', tst).forEach(r => r.addEventListener('input', () => { st[r.dataset.k] = +r.value; apply(); }));
-    $$('[data-face]', tst).forEach(b => b.addEventListener('click', () => { st.face = b.dataset.face; apply(); }));
-    $('[data-reset]', tst).addEventListener('click', () => { Object.assign(st, def); out.textContent = 'For the second half of the brainstorm.'; apply(); });
+    const build = f => {
+      face = f;
+      const list = STY.filter(s => s.face === f).sort((a, b) => b.size - a.size);
+      sizes.innerHTML = list.map(s => `<button type="button" data-n="${s.n}"><b>${s.size}</b><small>${s.n.split('/')[1]}</small></button>`).join('');
+      $$('button', sizes).forEach(b => b.addEventListener('click', () => apply(STY.find(s => s.n === b.dataset.n))));
+      return list;
+    };
+    $$('[data-face]', tst).forEach(b => b.addEventListener('click', () => { const l = build(b.dataset.face); apply(l.find(s => s.n === 'Body/M') || l.find(s => s.size <= 96) || l[0]); }));
+    const first = build('serif'); apply(first.find(s => s.n === 'Display/M') || first[0]);
     $$('tr[data-style]').forEach(r => r.addEventListener('click', () => {
-      Object.assign(st, { face: r.dataset.face, size: +r.dataset.size, lh: +r.dataset.lh, tr: +r.dataset.tr }); apply();
-      tst.scrollIntoView({ behavior: 'smooth', block: 'center' }); say('Loaded ' + r.querySelector('th').textContent);
+      const st = STY.find(s => s.n === r.dataset.style); if (!st) return;
+      if (st.face !== face) build(st.face); apply(st);
+      tst.scrollIntoView({ behavior: 'smooth', block: 'center' }); say('Loaded ' + st.n);
     }));
-    apply();
   }
 
   // grid tool
@@ -152,5 +162,28 @@
     d.innerHTML = `<button class="lb-x" type="button">Close</button><figure><img src="${b.dataset.lb}" alt=""><p>${b.dataset.cap} · <a href="${b.dataset.lb}" download>Download</a></p></figure>`;
     d.addEventListener('click', ev => { if (ev.target === d || ev.target.closest('.lb-x')) d.remove(); });
     document.body.appendChild(d); $('.lb-x', d).focus();
+  });
+})();
+
+/* Digital chapter: flavour list hover and the ease demo */
+(() => {
+  const sel = document.querySelector('.dg-selt');
+  if (sel) {
+    const lis = [...sel.querySelectorAll('li')], bgs = [...sel.querySelectorAll('.dbg')];
+    const hot = li => {
+      lis.forEach(l => l.classList.toggle('hot', l === li));
+      bgs.forEach(b => b.classList.toggle('on', !!li && b.dataset.bg === li.dataset.can));
+      sel.classList.toggle('hovering', !!li);
+    };
+    lis.forEach(li => {
+      li.querySelector('.dname').addEventListener('mouseenter', () => hot(li));
+      li.querySelector('.dname').addEventListener('focus', () => hot(li));
+      li.querySelector('.dname').addEventListener('click', () => hot(li));
+    });
+    sel.querySelector('ul').addEventListener('mouseleave', () => hot(null));
+  }
+  const ez = document.querySelector('[data-ease]');
+  if (ez) ez.querySelector('[data-play]').addEventListener('click', () => {
+    ez.classList.remove('go'); void ez.offsetWidth; ez.classList.add('go');
   });
 })();

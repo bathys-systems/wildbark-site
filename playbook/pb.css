@@ -398,3 +398,11 @@ main{min-width:0}
 @media (max-width:1180px){.chs.all{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:600px){.chs.all{grid-template-columns:1fr}}
 .chc .grp-tag{float:right;font:500 11px/1.3 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--b5);padding-right:22px}
+
+.sizes{display:flex;flex-wrap:wrap;gap:4px}
+.sizes button{min-width:48px;border:1px solid var(--line);background:none;border-radius:2px;padding:6px 9px;font:500 12px/1.1 var(--sans);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.sizes small{font:400 10px var(--sans);opacity:.7;letter-spacing:0;text-transform:none}
+.sizes button:hover{border-color:var(--bark)}
+.sizes [aria-pressed=true]{background:var(--bark);color:var(--sap);border-color:var(--bark)}
+.t-spec{flex-basis:100%;margin:0;font:400 13px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--b7);display:flex;flex-wrap:wrap;gap:6px 14px}
+.t-spec b{font-weight:500;color:var(--bark)}

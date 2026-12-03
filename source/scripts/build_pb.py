@@ -99,10 +99,12 @@ CHAPTERS = [
     ("photography", "08", "Photography", "Visual identity", "dusk-ro-1.jpg", "Ingredients lit like specimens, and thinking away from the desk."),
     ("packaging", "09", "Packaging", "Product", "pour-fl.jpg", "One label, four cans. A new can is a new set of values."),
     ("applications", "10", "Applications", "Product", "tile-tumble.jpg", "Posters, social and the things worth keeping."),
-    ("downloads", "11", "Downloads", "Assets", "dusk-bc-1.jpg", "Logo kit, colour kit, can renders and the picture library."),
+    ("digital", "11", "Digital", "Product", "dusk-ro-2.jpg", "The website's moving parts: the menu, the flavour list, buttons, questions and the running line."),
+    ("downloads", "12", "Downloads", "Assets", "dusk-bc-1.jpg", "Logo kit, colour kit, can renders and the picture library."),
 ]
 SEARCH = []
 
+EXTRA = {}
 def head(title, desc):
     return f'''<!doctype html><html lang="en-AU"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -111,7 +113,7 @@ def head(title, desc):
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pb.css?v={{V}}">
+<link rel="stylesheet" href="pb.css?v={{V}}">{EXTRA.get("css", "")}
 <link rel="icon" href="../favicon.ico" sizes="any"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 </head><body>'''
 
@@ -145,7 +147,7 @@ SEARCH_UI = '''<div class="search" data-search hidden><div class="search-box" ro
 def foot():
     return f'''<footer class="pbfoot"><div>{WM}</div><p>Wildbark is a made-up brand, built to show the system working. Brand playbook, built from the Wildbark kit {ver}.</p>
 <p><a href="downloads.html">Downloads</a> · <a href="../index.html">wildbark.world</a> · <a href="https://www.ton-studio.xyz/systems" target="_blank" rel="noopener">A TON Studio system ↗</a></p></footer>
-{SEARCH_UI}<script src="pb.js?v={{V}}"></script></body></html>'''
+{SEARCH_UI}<script src="pb.js?v={{V}}"></script>{EXTRA.get("js", "")}</body></html>'''
 
 def sec(sid, num, title, chapter, lead="", rule="", body=""):
     text = re.sub("<[^>]+>", " ", lead + " " + rule)
@@ -368,12 +370,16 @@ page("colour", "".join(s), [("core", "Core palette"), ("browns", "Brown tones"),
 # ======================= 06 Type =======================
 C = CHAPTERS[6]
 tf = "foundations/visual/type.md"
+TYPEMD = (KIT / tf).read_text()
+FULL = []
+for n, f_, sz_, lh_, tr_, case_, use_ in re.findall(r"^\| ((?:Display|Headline|Body|Label|Social)/[^|]+?) \| (OVR Press|Host Grotesk(?: Medium)?) \| (\d+) \| (\d+)% \| ([+-]?\d+)% \| ([^|]+?) \| ([^|]+?) \|$", TYPEMD, re.M):
+    FULL.append({"n": n, "face": "serif" if f_.startswith("OVR") else "sans", "w": 500 if "Medium" in f_ else 400, "size": int(sz_), "lh": int(lh_), "tr": int(tr_), "caps": case_.strip() == "caps", "use": use_.strip()})
 scale = [("Display/XL", "OVR Press", 180, 95, -3, "Wide statements, cover titles"), ("Display/M", "OVR Press", 96, 98, -3, "Ad headlines, slide statements"),
          ("Headline/XL", "OVR Press", 72, 105, -2, "Big quotes, ad headlines with more words"), ("Headline/M", "OVR Press", 52, 98, -3, "Section heads"),
          ("Headline/XS", "OVR Press", 32, 120, -1, "Email headings and quotes at 600"), ("Body/XS Serif", "OVR Press", 22, 130, -1, "Short serif body, flavour lines on cards"),
          ("Body/S", "Host Grotesk", 26, 125, -3, "Support text, notes"), ("Body/XS", "Host Grotesk", 24, 130, 0, "Email body, poster small print"),
          ("Label/S", "Host Grotesk Medium", 20, 120, 0, "Eyebrows"), ("Label/XS", "Host Grotesk Medium", 16, 130, 2, "Spec labels, sell sheet keys")]
-srows = "".join(f'<tr data-style data-face="{"serif" if f.startswith("OVR") else "sans"}" data-size="{sz}" data-lh="{lh}" data-tr="{tr}"><th>{e(n)}</th><td>{e(f)}</td><td>{sz} / {lh}% / {tr:+d}%</td><td>{K(u, tf)}</td></tr>' for n, f, sz, lh, tr, u in scale)
+srows = "".join(f'<tr data-style="{e(n)}"><th>{e(n)}</th><td>{e(f)}</td><td>{sz} / {lh}% / {tr:+d}%</td><td>{K(u, tf)}</td></tr>' for n, f, sz, lh, tr, u in scale)
 rules = ["A saved style on every text layer.", "Headings stay serif at every width.", "Headlines are sentence case. Ingredient names always take capitals, and go in caps on an ingredient poster",
          "Numbers set large drop a step together.", "The drawn type is never retyped."]
 s = [
@@ -381,12 +387,10 @@ s = [
      f'''<div class="grid2 faces"><article class="face serif"><span class="eyebrow">Display, headlines, statements</span><p class="aa">Aa</p><h3>OVR Press</h3><p>{K("Licensed by Clint (D-060)", tf)}. On the web it falls back to Instrument Serif, which is what you see here.</p><p class="glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 &amp; .,;:?’“”</p></article>
 <article class="face sans"><span class="eyebrow">Labels, eyebrows, specs, captions</span><p class="aa">Aa</p><h3>Host Grotesk</h3><p>Regular and Medium. Licence not yet recorded: confirm before anything goes public.</p><p class="glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 &amp; .,;:?</p></article></div>
 <p class="note">Fonts are never shared from the kit, the site or a download. A partner needs their own licence or a fallback face. In email, OVR Press falls back to Georgia and Host Grotesk to Helvetica or Arial.</p>'''),
- sec("tester", "6.2", "Try the type", C, e("Type a line and set it the way the styles do. Pick a style from the scale below to load its size, leading and tracking."), "",
-     '''<div class="tester" data-tester><div class="t-ctl"><div class="seg" role="group" aria-label="Face"><button type="button" data-face="serif" aria-pressed="true">OVR Press</button><button type="button" data-face="sans" aria-pressed="false">Host Grotesk</button></div>
-<label>Size <output data-o="size">96</output><input type="range" min="12" max="200" value="96" data-k="size"></label>
-<label>Line height <output data-o="lh">98</output>%<input type="range" min="80" max="160" value="98" data-k="lh"></label>
-<label>Tracking <output data-o="tr">-3</output>%<input type="range" min="-8" max="10" value="-3" data-k="tr"></label>
-<button type="button" class="reset" data-reset>Reset</button></div>
+ sec("tester", "6.2", "Try the type", C, e("Type a line, pick a face and a size. Line height and tracking come with the size, straight from the saved styles, so they can't be set by hand."), "",
+     f'''<div class="tester" data-tester><script type="application/json" data-styles>{json.dumps(FULL)}</script><div class="t-ctl"><div class="seg" role="group" aria-label="Face"><button type="button" data-face="serif" aria-pressed="true">OVR Press</button><button type="button" data-face="sans" aria-pressed="false">Host Grotesk</button></div>
+<div class="sizes" role="group" aria-label="Size" data-sizes></div>
+<p class="t-spec" data-spec></p></div>
 <p class="t-out" contenteditable="true" spellcheck="false" data-out>For the second half of the brainstorm.</p></div>'''),
  sec("scale", "6.3", "The scale", C, K("Every text layer uses one of these saved styles. If a size isn't here, it's a mistake.", tf), e("A selection from the full scale in the kit's type.md. Click a row to try it above."),
      f'<table class="scale-t"><thead><tr><th>Style</th><th>Face</th><th>Size / line / tracking</th><th>Use for</th></tr></thead><tbody>{srows}</tbody></table>'),
@@ -483,6 +487,57 @@ s = [
 ]
 page("applications", "".join(s), [("social", "Social"), ("merch", "Merch"), ("site", "The website")])
 
+# ======================= 11 Digital =======================
+C = next(c for c in CHAPTERS if c[0] == "digital")
+SITE = json.loads((ROOT / "src/content.json").read_text())
+dock_pages = "".join(f'<li><a href="#{a}" data-nav-page-word><span class="word">{t}</span></a></li>' for a, t in [("dg-menu", "The menu"), ("dg-flavours", "The flavours"), ("dg-buttons", "Buttons"), ("dg-questions", "Questions")])
+dock_html = f"""<div class="navigation-03 shown" data-navigation-03 data-open="false">
+  <button class="backdrop" type="button" data-nav-backdrop aria-label="Close menu" tabindex="-1"></button>
+  <nav class="dock" aria-label="Menu specimen">
+    <div class="menu-shell" id="dg-panel" data-nav-panel aria-hidden="true" inert><div class="surface" data-nav-surface><div class="menu-content" data-nav-content>
+      <ul class="pages">{dock_pages}</ul><span class="divider" data-nav-divider aria-hidden="true"></span>
+      <ul class="socials"><li><a href="#dg-motion" data-nav-social-word><span class="word">Motion</span></a></li><li><a href="downloads.html" data-nav-social-word><span class="word">Downloads</span></a></li></ul>
+    </div></div></div>
+    <div class="bar"><a class="logo" href="#dg-menu" aria-label="Wildbark">{WM}</a>
+      <button class="toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="dg-panel"><span class="label-clip" aria-hidden="true"><span class="label-track"><span>Menu</span><span>Close</span></span></span></button></div>
+  </nav></div>"""
+def tnrun(note):
+    n = e(note.rstrip("."))
+    r = "".join(f"<span>{n}</span><i>•</i>" for _ in range(3))
+    return f'<div class="dtn" aria-hidden="true"><div class="dtnrun">{r}{r}</div></div>'
+fl_bgs = "".join(f'<div class="dbg" data-bg="{c["id"]}" style="background-image:url(../img/dusk-{c["id"]}-1.jpg)"></div>' for c in cans)
+fl_list = "".join(f'<li data-can="{c["id"]}"><button type="button" class="dname"><span>{e(c["name"])}</span><em class="explore">Explore <i>↗</i></em></button>{tnrun(c["note"])}</li>' for c in cans)
+faq = "".join(f'<details><summary>{e(q["q"]["t"])}<span aria-hidden="true">+</span></summary><p>{e(q["a"]["t"])}</p></details>' for q in SITE["faq"]["items"][:4])
+spec = lambda t, d: f'<p class="dg-spec"><b>{t}</b>{d}</p>'
+s_ = [
+ sec("dg-menu", "11.1", "The menu", C, e("A dock that hangs from the top. Closed, it is the wordmark and one button. Open, it grows down and turns from Sapwood to Bark, the links stagger in, and the rest dim while one is hovered."),
+     e("It folds itself away a second and a half after the pointer leaves, and on Escape. Try it in the frame."),
+     f'<div class="dg-frame dg-menu-frame" style="--img:url(../img/dusk-fl-2.jpg)">{dock_html}<p class="dg-hint">Press Menu</p></div>' + spec("Built from", "navigation-03, GSAP and CustomEase. Bar 54 px, closed 340 px, open 540 px, corner 4 px.")),
+ sec("dg-flavours", "11.2", "The flavour list", C, e("The four cans as one big list. Hover a name and the page takes on that can's dusk picture, the other names step back, the name turns italic, an Explore button slides in, and the tasting note runs underneath."),
+     e("One flavour on screen at a time, so one flavour's colour and picture at a time. On touch screens the note doesn't run; a tap opens the can."),
+     f'<div class="dg-frame dg-selt">{fl_bgs}<div class="dveil"></div><h3>Choose your flavour.</h3><ul>{fl_list}</ul></div>'),
+ sec("dg-buttons", "11.3", "Buttons and links", C, e("Square corners, caps in Host Grotesk Medium, one arrow. Bark on light grounds, Sapwood on dark ones. Hover darkens; it never changes colour family."),
+     e("Links in a menu slide right behind a short rule. Links in text keep their underline."),
+     f'''<div class="dg-btns"><div class="dg-cell"><a class="dbtn" href="#dg-buttons">Shop cans</a><span>Primary</span></div>
+<div class="dg-cell dark"><a class="dbtn sap" href="#dg-buttons">Shop cans</a><span>Primary on Bark</span></div>
+<div class="dg-cell dark"><a class="dbtn ghost" href="#dg-buttons">See the system</a><span>Ghost on Bark</span></div>
+<div class="dg-cell dark"><span class="explore show">Explore <i>↗</i></span><span>Explore, on a flavour</span></div>
+<div class="dg-cell"><ul class="dlinks"><li><a href="#dg-buttons"><span>The idea</span></a></li><li><a href="#dg-buttons"><span>The stack</span></a></li><li><a href="#dg-buttons"><span>The flavours</span></a></li></ul><span>Menu links</span></div>
+<div class="dg-cell"><p class="dtext">Built by <a href="https://www.ton-studio.xyz/systems" target="_blank" rel="noopener">TON Studio</a> from one brand system.</p><span>Text link</span></div></div>'''),
+ sec("dg-questions", "11.4", "Questions", C, e("An accordion in the serif, one rule between each, a plus that turns into a cross. Answers are Host Grotesk at reading size."), "",
+     f'<div class="dfaq">{faq}</div>'),
+ sec("dg-line", "11.5", "The running line", C, e("The tagline set huge and italic, running on a loop, with one button sat on top. Used once, at the end of a page."), "",
+     f'<div class="dg-last"><div class="dtrack">{"".join("<span>Good ideas, lightly carbonated.</span>" for _ in range(4))}</div><a class="dbtn sap" href="#dg-line">Shop cans</a></div>'),
+ sec("dg-motion", "11.6", "Motion", C, e("One ease for almost everything: quick out, long settle. Moves are short and never bounce. Anyone who asks the system for less motion gets none."),
+     e("Ease cubic-bezier(.2, .7, .2, 1). Hover 300 to 500 ms. Panels 600 ms. Running lines 36 to 38 s a loop."),
+     '''<div class="dg-ease" data-ease><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 100 C20 30 20 0 100 0" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+<div class="lanes"><div><span>Wildbark ease</span><i class="dot brand"></i></div><div><span>Linear, for comparison</span><i class="dot lin"></i></div></div><button class="dbtn" type="button" data-play>Play</button></div>'''),
+]
+EXTRA["css"] = '<link rel="stylesheet" href="digital.css?v={{V}}">'
+EXTRA["js"] = '<script src="../js/gsap.min.js"></script><script src="../js/CustomEase.min.js"></script><script src="../js/dock.js?v={{V}}"></script>'
+page("digital", "".join(s_), [("dg-menu", "The menu"), ("dg-flavours", "The flavour list"), ("dg-buttons", "Buttons and links"), ("dg-questions", "Questions"), ("dg-line", "The running line"), ("dg-motion", "Motion")])
+EXTRA.clear()
+
 # ======================= 11 Downloads + kits =======================
 KD = OUT / "kit"; KD.mkdir(parents=True, exist_ok=True)
 README = f"""Wildbark · {{name}}
@@ -559,7 +614,7 @@ dls = [("wildbark-logo-kit.zip", "Logo kit", "Wordmark in four tones (SVG and PN
        ("wildbark-pictures.zip", "Picture library", f"{len(pics)} pictures: ingredients at dusk, the stack and the pour. No pictures with people.", "JPG", "stack-taurine.jpg")]
 dl_html = '<div class="dls">' + "".join(f'<article class="dl"><div class="dl-img" style="--img:url(../img/{im})"></div><div><h3>{e(t)}</h3><p>{e(d)}</p><p class="meta">{fm} · {sz(f)}</p><a class="btn" href="kit/{f}" download>Download</a></div></article>' for f, t, d, fm, im in dls) + "</div>"
 C = CHAPTERS[11]
-s = [sec("kits", "11.1", "Kits", C, e("Everything here is built from the kit at the same time as this page, so it is always the current version."), e("Fonts are never included. Each zip carries a README with the demo line and the checks before use."), dl_html)]
+s = [sec("kits", "12.1", "Kits", C, e("Everything here is built from the kit at the same time as this page, so it is always the current version."), e("Fonts are never included. Each zip carries a README with the demo line and the checks before use."), dl_html)]
 page("downloads", "".join(s), [("kits", "Kits")])
 
 # ======================= Home =======================
@@ -583,13 +638,15 @@ home = head("Brand playbook", "How Wildbark shows up: the words, the look and th
 <section class="wrap status"><p><b>Kit {ver}</b> · built {today} · {tally['kit']} lines checked against the kit word for word, {tally['figma']} read from the Figma playbook.</p></section>
 </main>''' + foot()
 (OUT / "index.html").write_text(home)
-SEARCH.append({"t": "Downloads", "c": "Assets", "u": "downloads.html", "x": "Logo kit, colour kit, can renders, picture library", "n": "11"})
+SEARCH.append({"t": "Downloads", "c": "Assets", "u": "downloads.html", "x": "Logo kit, colour kit, can renders, picture library", "n": "12"})
 
 # ---------- assets ----------
 shutil.copy(SRC / "pb.css", OUT / "pb.css")
+navcss = re.search(r"/\* Menu: the navigation-03 dock.*?\n}\n", (ROOT / "src/style.css").read_text(), re.S).group(0)
+(OUT / "digital.css").write_text("/* The site's menu CSS, copied from src/style.css at build time, then the Digital chapter's specimens. */\n" + navcss + (SRC / "digital.css").read_text())
 js = (SRC / "pb.js").read_text().replace("/*SEARCH*/[]", json.dumps(SEARCH, ensure_ascii=False))
 (OUT / "pb.js").write_text(js)
-V = hashlib.sha1((OUT / "pb.css").read_bytes() + js.encode()).hexdigest()[:8]
+V = hashlib.sha1((OUT / "pb.css").read_bytes() + (OUT / "digital.css").read_bytes() + js.encode()).hexdigest()[:8]
 for p in OUT.glob("*.html"):
     p.write_text(p.read_text().replace("{V}", V).replace("{{V}}", V))
 (OUT / "figma-lines.json").unlink(missing_ok=True)

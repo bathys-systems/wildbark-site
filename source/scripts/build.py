@@ -10,7 +10,7 @@
 3. Fills src/index.html and src/system.html, copies src/style.css, and writes
    them to site/. Pictures live in site/img.
 """
-import html, json, re, shutil, sys
+import hashlib, html, json, re, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -250,6 +250,8 @@ shutil.copy(ROOT / "src/icons/favicon.ico", ROOT / "site/favicon.ico")
 shutil.copy(ROOT / "src/site.webmanifest", ROOT / "site/site.webmanifest")
 for page in ("index", "system"):
     out = (ROOT / f"src/{page}.html").read_text()
+    ASSET_V = hashlib.sha1(((ROOT / "src/style.css").read_bytes() + (ROOT / "src/dock.js").read_bytes())).hexdigest()[:8]
+    out = out.replace('href="style.css"', f'href="style.css?v={ASSET_V}"').replace('src="js/dock.js"', f'src="js/dock.js?v={ASSET_V}"')
     out = out.replace("{{FOOT_LINKS}}", foot_links(page)).replace("{{DOCK}}", dock(page))
     for k, v in blocks.items():
         out = out.replace("{{" + k + "}}", v)

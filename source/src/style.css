@@ -500,7 +500,10 @@ dialog.side[open]{animation:fade .45s ease}
   font:italic 400 clamp(22px,2.3vw,38px)/1 var(--serif);text-transform:lowercase;color:var(--sap);padding-top:clamp(10px,1vw,18px)}
 .selt .tn .tnrun span{padding:0 .6em}
 .selt .tn .tnrun i{font-style:normal;font-size:.5em;opacity:.7}
-.selt li:not(.hotli) .tn .track{animation-play-state:paused}
+.selt li:not(.hotli) .tn .tnrun{animation-play-state:paused}
 @keyframes tnrun{to{transform:translateX(-50%)}}
 @media (max-width:760px),(hover:none){.selt .tn{display:none}}
 @media (prefers-reduced-motion:reduce){.selt .tn .tnrun{animation:none}}
+/* 3 Dec: the flavour block sits on the section's vertical centre and grows both ways as a tasting note opens */
+.selt{display:flex;flex-direction:column;justify-content:center;padding:12vh max(5vw,16px)}
+.selt h2{margin-bottom:6vh}.selt .hint{margin-top:6vh}

@@ -595,15 +595,11 @@
             }
           },
           {
-            "soon": true,
             "t": {
               "t": "The playbook",
               "src": "new"
             },
-            "note": {
-              "t": "Soon",
-              "src": "new"
-            }
+            "href": "playbook/index.html"
           },
           {
             "reveal": true,

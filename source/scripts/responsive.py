@@ -11,6 +11,7 @@ CHECK = r"""() => {
    if((cs.overflow==='hidden'||cs.textOverflow==='ellipsis')&&el.scrollWidth>el.clientWidth+2) out.clipped.push((el.className||el.tagName)+': '+el.textContent.trim().slice(0,30));
  }
  if(innerWidth>760) for (const cn of document.querySelectorAll('.cn')) { const lh=parseFloat(getComputedStyle(cn).lineHeight); if(cn.getBoundingClientRect().height>lh*1.5) out.wraps.push(cn.textContent);
+   const cr=cn.getBoundingClientRect(); if(cr.left<0||cr.right>innerWidth) out.offscreen.push(cn.textContent+' name off screen');
    const b=cn.closest('.can-name').getBoundingClientRect(); if(b.right+170>innerWidth) out.offscreen.push(cn.textContent+' explore room '+Math.round(innerWidth-b.right)); }
  return out; }"""
 errs=[]; report={}

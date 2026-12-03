@@ -507,3 +507,6 @@ dialog.side[open]{animation:fade .45s ease}
 /* 3 Dec: the flavour block sits on the section's vertical centre and grows both ways as a tasting note opens */
 .selt{display:flex;flex-direction:column;justify-content:center;padding:12vh max(5vw,16px)}
 .selt h2{margin-bottom:6vh}.selt .hint{margin-top:6vh}
+/* 3 Dec: keep the list to the section's width; the long tasting-note line must not widen it */
+.selt>h2,.selt>ul,.selt>.hint{min-width:0;width:100%}
+.selt .tn{max-width:100%}

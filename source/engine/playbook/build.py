@@ -151,11 +151,43 @@ if M.get("type"):
         try:
             STYLES.append({"n": r[c["name"]], "face": "serif" if M["type"]["serif_match"] in r[c["face"]] else "sans",
                            "w": 500 if "Medium" in r[c["face"]] else 400, "size": int(r[c["size"]]),
-                           "lh": int(r[c["lh"]].rstrip("%")), "tr": int(r[c["tr"]].rstrip("%")),
+                           "lh": float(r[c["lh"]].rstrip("%")), "tr": float(r[c["tr"]].rstrip("%")),
                            "caps": r[c["case"]] == "caps", "use": r[c["use"]], "facename": r[c["face"]]})
         except (ValueError, IndexError):
             continue  # combined or descriptive rows are skipped
     tally["kit"] += len(STYLES)
+
+# ---------------- the playbook's look (D-093): grid, type roles and surfaces from the kit ----------------
+LOOK = M.get("look") or {}
+LOOK_CSS = ""
+if LOOK:
+    lsrc = kitfile(LOOK["from"]) if LOOK.get("from") else ""
+    frame = int(LOOK.get("frame_width", 1920))
+    byname = {x["n"]: x for x in STYLES}
+    rules = []
+    for role, sn in (LOOK.get("type_roles") or {}).items():
+        st_ = byname.get(sn)
+        if not st_: problems.append(f"look.type_roles.{role}: no saved style {sn!r} in the type file"); continue
+        if lsrc and sn not in lsrc: problems.append(f"look.type_roles.{role}: {sn} is not in {LOOK['from']}"); continue
+        mn = max(int((LOOK.get("min_px") or {}).get(role, 0)) or round(st_["size"] * 0.42), 13)
+        fs = f"clamp({min(mn, st_['size'])}px,{st_['size'] * 100 / frame:.3f}vw,{st_['size']}px)"
+        ff = "var(--serif)" if st_["face"] == "serif" else "var(--sans)"
+        tt = "uppercase" if st_["caps"] else "none"
+        rules.append(f"--f-{role}:{st_['w']} {fs}/{st_['lh'] / 100:.2f} {ff};--l-{role}:{st_['tr'] / 100:.3f}em;--c-{role}:{tt}")
+        tally["kit"] += 1
+    surf = []
+    for frame_name, key in (LOOK.get("surfaces") or {}).items():
+        if key == "photo": val = "var(--photo)"
+        elif key in TH: val = R(TH[key])
+        else: problems.append(f"look.surfaces.{frame_name}: {key!r} is not a theme colour"); continue
+        surf.append(f"--s-{frame_name}:{val}")
+    g = LOOK.get("grid") or {}
+    root_l = [f"--cols:{int(g.get('columns', 12))}", f"--mg:clamp(16px,{float(g.get('margin', 59)) * 100 / frame:.3f}vw,{g.get('margin', 59)}px)",
+              f"--gt:clamp(8px,{float(g.get('gutter', 15)) * 100 / frame:.3f}vw,{g.get('gutter', 15)}px)", f"--cs:{int(LOOK.get('content_start', 4))}",
+              f"--ls:{int(LOOK.get('label_span', 3))}", f"--is:{int(LOOK.get('intro_span', 4))}", f"--rw:{LOOK.get('rule', '1px')}",
+              f"--grain:{'1' if LOOK.get('grain') else '0'}"] + surf
+    roles = list((LOOK.get("type_roles") or {}).keys())
+    LOOK_CSS = ":root{" + ";".join(root_l + rules) + "}\n" + "\n".join(f".r-{r}{{font:var(--f-{r});letter-spacing:var(--l-{r});text-transform:var(--c-{r})}}" for r in roles) + "\n"
 
 def rgb(h): h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 def is_dark(h): r, g, b = rgb(h); return (0.299 * r + 0.587 * g + 0.114 * b) < 150
@@ -175,7 +207,7 @@ def head(title, desc, extra=""):
     fonts = f'<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?{e(gf)}&amp;display=swap" rel="stylesheet">' if gf else ""
     return f'''<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)} · {e(B["name"])} {e(B["title"].lower())}</title><meta name="description" content="{e(desc)}">{robots}{fonts}
-<link rel="stylesheet" href="pb.css?v=@V@">{extra}<link rel="icon" href="../favicon.ico" sizes="any"></head><body>'''
+<link rel="stylesheet" href="pb.css?v=@V@">{extra}<link rel="icon" href="../favicon.ico" sizes="any"></head><body{' class="look"' if LOOK else ""}>'''
 
 def topbar():
     links = [(c["id"], c["title"]) for c in CH if c["group"] != "Assets"][:4]
@@ -185,7 +217,7 @@ def topbar():
 <header class="top"><a class="brand" href="index.html" aria-label="{e(B["name"])} playbook, home">{WM}<span>Playbook</span></a>
 <button class="search-btn" type="button" data-search-open><span>Search the playbook</span><kbd>⌘K</kbd></button>
 <nav class="toplinks" aria-label="Playbook">{nav}</nav>
-<button class="menu-btn" type="button" data-side-toggle aria-expanded="false">Chapters</button></header>''' + \
+<button class="menu-btn" type="button" data-side-toggle aria-expanded="false">{"Index" if LOOK else "Chapters"}</button></header>''' + \
         (f'<div class="demo-line">{e(B["demo_line"])}</div>' if B.get("demo_line") else "")
 
 def sidebar(cur):
@@ -204,7 +236,8 @@ def sidebar(cur):
 def foot(js=""):
     credit = f' · <a href="{e(B["credit"]["href"])}" target="_blank" rel="noopener">{e(B["credit"]["label"])} ↗</a>' if B.get("credit") else ""
     site = f' · <a href="{e(B["site"]["href"])}">{e(B["site"]["label"])}</a>' if B.get("site") else ""
-    return f'''<footer class="pbfoot"><div>{WM}</div><p>{e(B.get("demo_line", ""))} {e(B["title"])}, built from the {e(B["name"])} kit {ver}.</p>
+    band = f'<div class="foot3"><span>{e(B["name"])}</span><span>{e(B["title"])}</span><span>Kit {e(ver)}</span></div>' if LOOK else ""
+    return band + f'''<footer class="pbfoot"><div>{WM}</div><p>{e(B.get("demo_line", ""))} {e(B["title"])}, built from the {e(B["name"])} kit {ver}.</p>
 <p><a href="downloads.html">Downloads</a>{site}{credit}</p></footer>
 <div class="search" data-search hidden><div class="search-box" role="dialog" aria-modal="true" aria-label="Search the playbook">
 <input type="search" placeholder="Search the playbook…" data-search-input autocomplete="off"><ol data-search-results></ol>
@@ -216,7 +249,7 @@ def note(b): return f'<p class="note">{T(b["note"])}</p>' if b.get("note") else 
 def chips(xs): return '<ul class="chips">' + "".join(f"<li>{T(x)}</li>" for x in xs) + "</ul>"
 NEEDS = set()
 
-def b_statement(b): return '<blockquote class="statement">' + "<br>".join(T(l) for l in b["lines"]) + "</blockquote>" + (f'<p class="tag">{T(b["tag"])}</p>' if b.get("tag") else "")
+def b_statement(b): return f'<blockquote class="statement{" display" if b.get("size") == "display" else ""}">' + "".join(f'<span class="ln">{T(l)}</span>' for l in b["lines"]) + "</blockquote>" + (f'<p class="tag">{T(b["tag"])}</p>' if b.get("tag") else "")
 def b_mark(b): return f'<div class="desc-plate{" dark" if b.get("dark") else ""}">{mark_svg(b["mark"], "desc")}</div>'
 def b_marks(b): return '<div class="grid2">' + "".join(b_mark({"mark": m, "dark": b.get("dark")}) for m in b["marks"]) + "</div>"
 def b_stairs(b): return '<ol class="stairs">' + "".join(f"<li>{T(w)}</li>" for w in b["items"]) + "</ol>"
@@ -227,7 +260,7 @@ def b_cards(b):
             (f'<span class="eyebrow">{T(it["eyebrow"])}</span>' if it.get("eyebrow") else "") + \
             (f'<h3>{T(it["title"])}</h3>' if it.get("title") else "") + (f'<p>{T(it["text"])}</p>' if it.get("text") else "") + \
             (chips(it["chips"]) if it.get("chips") else "") + "</article>"
-    return f'<div class="grid{cols}">' + "".join(card(i) for i in b["items"]) + "</div>" + note(b)
+    return f'<div class="grid{cols}{" numbered" if b.get("numbered") else ""}">' + "".join(card(i) for i in b["items"]) + "</div>" + note(b)
 def b_pair(b):
     n = len(b["items"]); cls = "two big" if n == 2 else "grid3 fit"
     return f'<div class="{cls}">' + "".join(f'<div><span class="eyebrow">{T(i["label"])}</span><p>{T(i["text"])}</p></div>' for i in b["items"]) + "</div>"
@@ -320,7 +353,7 @@ def b_type_tester(b):
 def b_type_scale(b):
     rows = [s for s in STYLES if not b.get("only") or s["n"] in b["only"]]
     return '<table class="scale-t"><thead><tr><th>Style</th><th>Face</th><th>Size / line / tracking</th><th>Use for</th></tr></thead><tbody>' + \
-        "".join(f'<tr data-style="{e(s["n"])}"><th>{e(s["n"])}</th><td>{e(s["facename"])}</td><td>{s["size"]} / {s["lh"]}% / {s["tr"]:+d}%</td><td>{e(s["use"])}</td></tr>' for s in rows) + "</tbody></table>"
+        "".join(f'<tr data-style="{e(s["n"])}"><th>{e(s["n"])}</th><td>{e(s["facename"])}</td><td>{s["size"]} / {s["lh"]:g}% / {s["tr"]:+g}%</td><td>{e(s["use"])}</td></tr>' for s in rows) + "</tbody></table>"
 def b_rules(b): return '<ol class="rules">' + "".join(f"<li>{T(r)}</li>" for r in b["items"]) + "</ol>"
 GRID = {}
 def b_grid_tool(b):
@@ -452,6 +485,11 @@ def section(ch, s):
 {f'<span class="eyebrow">Decisions</span><ul class="why-l dec">{dec_rows}</ul>' if dec_rows else ""}</div></details>'''
     meta = f'<div class="sec-meta"><span class="state s-{state}"><i></i>{e(label)}</span>{why}{sug}</div>'
     lr = f'<div class="lr"><p>{lead}</p>' + (f"<p>{rule}</p>" if rule else "") + "</div>" if lead or rule else ""
+    first = (s.get("blocks") or [{}])[0].get("type")
+    surf = f' data-surface="statement"' if LOOK and first in (LOOK.get("statement_blocks") or ["statement", "quote"]) else ""
+    if LOOK:
+        lr = (f'<p class="lead r-intro">{lead}</p>' if lead else "") + (f'<p class="rule r-intro">{rule}</p>' if rule else "")
+        return f'<section class="sec" id="{s["id"]}"{surf}><div class="sec-h"><div class="lab r-label"><span class="num">{e(ch["title"])} · {num}</span><h2>{e(s["title"])}</h2></div>{lr}{meta}</div><div class="blocks">{body}</div></section>'
     return f'<section class="sec" id="{s["id"]}"><div class="sec-h"><span class="num">{num}</span><h2>{e(s["title"])}</h2>{meta}{lr}</div>{body}</section>'
 
 OUT.mkdir(parents=True, exist_ok=True)
@@ -466,7 +504,10 @@ for i, ch in enumerate(CH):
     extra_css = '<link rel="stylesheet" href="digital.css?v=@V@">' if "digital" in NEEDS else ""
     extra_js = '<script src="js/gsap.min.js"></script><script src="js/CustomEase.min.js"></script><script src="js/dock.js?v=@V@"></script>' if "digital" in NEEDS else ""
     pages[ch["id"]] = head(ch["title"], R(ch["blurb"]), extra_css) + topbar() + '<div class="shell">' + sidebar(ch) + \
-        f'<main id="main"><header class="ch-hero" style="--img:url({img(ch["image"])})"><div><span class="num">{ch["num"]} · {e(ch["group"])}</span><h1>{e(ch["title"])}</h1><p>{T(ch["blurb"])}</p></div></header>' + \
+        (f'<main id="main"><header class="ch-open"><h1 class="r-chapter_title">{e(ch["title"])}</h1><ol class="ch-secs r-label">' +
+         "".join(f'<li><a href="#{x["id"]}"><span>{int(ch["num"])}.{j + 1}</span>{e(x.get("nav", x["title"]))}</a></li>' for j, x in enumerate(ch["sections"])) +
+         f'</ol><p class="ch-blurb r-intro">{T(ch["blurb"])}</p><span class="ch-num r-chapter_numeral" aria-hidden="true">{ch["num"]}</span></header>' if LOOK else
+         f'<main id="main"><header class="ch-hero" style="--img:url({img(ch["image"])})"><div><span class="num">{ch["num"]} · {e(ch["group"])}</span><h1>{e(ch["title"])}</h1><p>{T(ch["blurb"])}</p></div></header>') + \
         secs + pn + "</main></div>" + foot(extra_js)
 
 # ---------------- contents and status ----------------
@@ -573,7 +614,7 @@ root = (f':root{{--ink:{R(TH["ink"])};--page:{R(TH["page"])};--paper:{R(TH["pape
         f'--m7:{mute[0]};--m5:{mute[1]};--m3:{mute[2]};--m1:{mute[3]};--danger:{TH.get("danger", "#c33")};--shade:color-mix(in srgb,var(--ink) 55%,#000);'
         f'--line:color-mix(in srgb,var(--ink) 14%,transparent);--serif:{TH["serif"]};--sans:{TH["sans"]};--radius:{TH.get("radius", "2px")};--ease:{TH.get("ease", "ease")};'
         f'--texture:{"url(" + img(TH["texture"]) + ")" if TH.get("texture") else "none"};--photo:{"url(" + img(TH["photo"]) + ")" if TH.get("photo") else "var(--dark)"}}}\n')
-(OUT / "pb.css").write_text(root + (HERE / "pb.css").read_text())
+(OUT / "pb.css").write_text(root + (HERE / "pb.css").read_text() + ("\n/* look (D-093) */\n" + LOOK_CSS + (HERE / "look.css").read_text() if LOOK else ""))
 (OUT / "digital.css").write_text((HERE / "digital.css").read_text())
 if A.local_images:
     (OUT / "img").mkdir(exist_ok=True)

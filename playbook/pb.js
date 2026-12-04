@@ -16,6 +16,10 @@
   // sidebar (mobile) + active section
   const side = $('[data-side]'), sb = $('[data-side-toggle]');
   if (sb && side) sb.addEventListener('click', () => { const o = side.classList.toggle('open'); sb.setAttribute('aria-expanded', o); });
+  // the Index closes on Escape and when a link in it is followed
+  const closeSide = () => { if (side && side.classList.contains('open')) { side.classList.remove('open'); if (sb) { sb.setAttribute('aria-expanded', false); sb.focus(); } } };
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeSide(); });
+  if (side) side.addEventListener('click', ev => { if (ev.target.closest('a')) closeSide(); });
   const secLinks = $$('.side .secs a');
   if (secLinks.length && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) secLinks.forEach(a => a.classList.toggle('on', a.hash === '#' + en.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });

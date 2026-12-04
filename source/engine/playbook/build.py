@@ -76,9 +76,16 @@ def md_table(p, header):
     if not out: problems.append(f"No table headed '{header}' in {p}")
     return out
 
+CUR = None   # the section being built: collects its sources for status and "Why this?"
+def track(kind, path=None):
+    if CUR is not None:
+        CUR["n_" + kind] += 1
+        if path: CUR["files"].add(path)
 def R(v):
     """Resolve a manifest value to plain text."""
     if isinstance(v, dict):
+        if "t" in v: track("kit" if v.get("src") else "local", v.get("src"))
+        elif "md" in v: track("kit", v["md"])
         if "t" in v:
             src = v.get("src")
             if src:
@@ -91,9 +98,28 @@ def R(v):
         if "md" in v and "section" in v: tally["kit"] += 1; return md_field(v["md"], v["section"], v["field"])
         if "md" in v and "row" in v: tally["kit"] += 1; return md_row(v["md"], v["row"], v["col"])
         problems.append(f"Unknown value: {v}"); return ""
-    if isinstance(v, str): tally["local"] += 1
+    if isinstance(v, str): tally["local"] += 1; track("local")
     return "" if v is None else str(v)
 T = lambda v: e(R(v))
+
+# ---------------- status: file headers and decisions ----------------
+def fileinfo(p):
+    t = kitfile(p)
+    m = re.match(r"^---\n(.*?)\n---", t, re.S)
+    if m: d = dict(re.findall(r"^(\w+):\s*(.+)$", m.group(1), re.M))
+    else: d = dict(re.findall(r"(\w+):\s*([^·\n]+?)\s*(?:·|$)", t.split("\n", 1)[0]))
+    return {"status": d.get("status", "unknown").strip(), "version": d.get("version", "").strip(), "updated": d.get("updated", "").strip()}
+ST = M.get("status", {})
+DECISIONS = {}
+if ST.get("decisions"):
+    for m in re.finditer(r"^(D-\d{3}) · (\d{4}-\d{2}-\d{2}) · (\w+)\nDecision: (.+?)\n(.*?)(?=^D-\d{3} · |\Z)", kitfile(ST["decisions"]), re.S | re.M):
+        did, date, state, dec, rest = m.groups()
+        lane = re.search(r"^Lane: (\w+)", rest, re.M); by = re.search(r"^Decided by: (.+)$", rest, re.M)
+        DECISIONS.setdefault(did, {"id": did, "date": date, "state": state, "title": re.split(r"(?<=\.)\s", dec, maxsplit=1)[0][:200],
+                                   "lane": lane.group(1) if lane else "", "by": by.group(1).strip() if by else ""})
+SIGNED = set(ST.get("signed_off_states", ["signed off", "approved", "final"]))
+MANIFEST_INFO = fileinfo(A.manifest)
+SECTIONS = []   # every section's status, for the contents page
 
 # ---------------- brand data ----------------
 B, TH = M["brand"], M["theme"]
@@ -160,12 +186,13 @@ def topbar():
         (f'<div class="demo-line">{e(B["demo_line"])}</div>' if B.get("demo_line") else "")
 
 def sidebar(cur):
-    out, group = ['<aside class="side" data-side><nav aria-label="Chapters"><ol>'], None
+    on_c = ' aria-current="page"' if cur == "contents" else ""
+    out, group = [f'<aside class="side" data-side><nav aria-label="Chapters"><ol><li><a href="contents.html"{on_c}><b>··</b>Contents and status</a></li>'], None
     for c in CH:
         if c["group"] != group: out.append(f'<li class="grp">{e(c["group"])}</li>'); group = c["group"]
-        on = ' aria-current="page"' if c["id"] == cur["id"] else ""
+        on = ' aria-current="page"' if cur != "contents" and c["id"] == cur["id"] else ""
         out.append(f'<li><a href="{c["id"]}.html"{on}><b>{c["num"]}</b>{e(c["title"])}</a>')
-        if c["id"] == cur["id"]:
+        if cur != "contents" and c["id"] == cur["id"]:
             out.append('<ol class="secs">' + "".join(f'<li><a href="#{s["id"]}">{e(s.get("nav", s["title"]))}</a></li>' for s in c["sections"]) + "</ol>")
         out.append("</li>")
     out.append(f'</ol></nav><p class="side-foot">Kit {ver}<br>Built from the kit. Never edited by hand.</p></aside>')
@@ -369,16 +396,51 @@ def b_downloads(b): return "@DOWNLOADS@"
 BLOCKS = {k[2:]: v for k, v in globals().items() if k.startswith("b_")}
 
 def section(ch, s):
-    lead, rule = (T(s["lead"]) if s.get("lead") else ""), (T(s["rule"]) if s.get("rule") else "")
+    global CUR
+    CUR = {"n_kit": 0, "n_local": 0, "files": set()}
+    lead_r, rule_r = (R(s["lead"]) if s.get("lead") else ""), (R(s["rule"]) if s.get("rule") else "")
+    lead, rule = e(lead_r), e(rule_r)
     num = f'{int(ch["num"])}.{ch["sections"].index(s) + 1}'
-    SEARCH.append({"t": s["title"], "c": ch["title"], "u": f'{ch["id"]}.html#{s["id"]}', "x": norm(R(s.get("lead", "")) + " " + R(s.get("rule", "")))[:220], "n": num})
-    lr = f'<div class="lr"><p>{lead}</p>' + (f"<p>{rule}</p>" if rule else "") + "</div>" if lead or rule else ""
     body = ""
     for blk in s.get("blocks", []):
         fn = BLOCKS.get(blk["type"])
         if not fn: problems.append(f'Unknown block type "{blk["type"]}" in {ch["id"]}/{s["id"]}'); continue
         body += fn(blk)
-    return f'<section class="sec" id="{s["id"]}"><div class="sec-h"><span class="num">{num}</span><h2>{e(s["title"])}</h2>{lr}</div>{body}</section>'
+    info, CUR = CUR, None
+    # decisions named in the section, or listed on it
+    txt = json.dumps(s, ensure_ascii=False)
+    dids = sorted(set(re.findall(r"D-\d{3}", txt)) | set(s.get("decisions", [])))
+    decs = [DECISIONS[d] for d in dids if d in DECISIONS]
+    files = sorted(info["files"])
+    finfo = {f: fileinfo(f) for f in files}
+    open_decs = [d for d in decs if d["state"].lower() in ("proposed", "open", "pending")]
+    empty = not body and not lead
+    if empty: state = "open"
+    elif open_decs: state = "waiting"
+    elif info["n_local"] == 0 and files and all(finfo[f]["status"] in SIGNED for f in files): state = "signed"
+    elif info["n_local"] and MANIFEST_INFO["status"] in SIGNED and all(finfo[f]["status"] in SIGNED for f in files): state = "signed"
+    else: state = "draft"
+    label = {"open": "Not written yet", "waiting": f"Waiting on {open_decs[0]['id']}" if open_decs else "Waiting", "signed": "Signed off", "draft": "Draft"}[state]
+    SECTIONS.append({"ch": ch["id"], "chn": ch["num"], "cht": ch["title"], "grp": ch["group"], "id": s["id"], "t": s["title"], "num": num, "state": state})
+    SEARCH.append({"t": s["title"], "c": ch["title"], "u": f'{ch["id"]}.html#{s["id"]}', "x": norm(lead_r + " " + rule_r)[:220], "n": num})
+    # why this?
+    src_rows = "".join(f'<li><b>{e(f)}</b><span>{e(finfo[f]["status"])}{" · v" + e(finfo[f]["version"]) if finfo[f]["version"] else ""}{" · updated " + e(finfo[f]["updated"]) if finfo[f]["updated"] else ""}</span></li>' for f in files)
+    if info["n_local"]:
+        mi = MANIFEST_INFO
+        src_rows += f'<li><b>{e(A.manifest)}</b><span>{info["n_local"]} line{"s" if info["n_local"] != 1 else ""} written for the playbook · {e(mi["status"])}{" · updated " + e(mi["updated"]) if mi["updated"] else ""}</span></li>'
+    dec_rows = "".join(f'<li><b>{d["id"]}</b><span>{e(d["title"])}</span><small>{e(d["state"])} · {e(d["date"])}{" · " + e(d["by"]) if d["by"] else ""}</small></li>' for d in decs)
+    sug = ""
+    if B.get("suggest_to"):
+        from urllib.parse import quote
+        subj = quote(f'{B["name"]} playbook: {ch["title"]} / {s["title"]} ({num})')
+        sug = f'<a class="suggest" href="mailto:{e(B["suggest_to"])}?subject={subj}">Suggest a change</a>'
+    why = f'''<details class="why"><summary>Why this?</summary><div class="why-b">
+<p class="why-sum">{info["n_kit"]} value{"s" if info["n_kit"] != 1 else ""} read from or checked against the kit, {info["n_local"]} line{"s" if info["n_local"] != 1 else ""} written for the playbook.</p>
+{f'<span class="eyebrow">Sources</span><ul class="why-l">{src_rows}</ul>' if src_rows else ""}
+{f'<span class="eyebrow">Decisions</span><ul class="why-l dec">{dec_rows}</ul>' if dec_rows else ""}</div></details>'''
+    meta = f'<div class="sec-meta"><span class="state s-{state}"><i></i>{e(label)}</span>{why}{sug}</div>'
+    lr = f'<div class="lr"><p>{lead}</p>' + (f"<p>{rule}</p>" if rule else "") + "</div>" if lead or rule else ""
+    return f'<section class="sec" id="{s["id"]}"><div class="sec-h"><span class="num">{num}</span><h2>{e(s["title"])}</h2>{meta}{lr}</div>{body}</section>'
 
 OUT.mkdir(parents=True, exist_ok=True)
 pages = {}
@@ -394,6 +456,27 @@ for i, ch in enumerate(CH):
     pages[ch["id"]] = head(ch["title"], R(ch["blurb"]), extra_css) + topbar() + '<div class="shell">' + sidebar(ch) + \
         f'<main id="main"><header class="ch-hero" style="--img:url({img(ch["image"])})"><div><span class="num">{ch["num"]} · {e(ch["group"])}</span><h1>{e(ch["title"])}</h1><p>{T(ch["blurb"])}</p></div></header>' + \
         secs + pn + "</main></div>" + foot(extra_js)
+
+# ---------------- contents and status ----------------
+cnt = {k: sum(1 for x in SECTIONS if x["state"] == k) for k in ("signed", "draft", "waiting", "open")}
+rows, group = "", None
+for c in CH:
+    secs = [x for x in SECTIONS if x["ch"] == c["id"]]
+    if c["group"] != group: rows += f'<li class="c-grp">{e(c["group"])}</li>'; group = c["group"]
+    sq = "".join(f'<a class="sq q-{x["state"]}" href="{c["id"]}.html#{x["id"]}" title="{e(x["num"] + " " + x["t"])}: {e({"signed": "signed off", "draft": "draft", "waiting": "waiting on a decision", "open": "not written yet"}[x["state"]])}"></a>' for x in secs)
+    done = sum(1 for x in secs if x["state"] == "signed")
+    rows += f'<li class="c-row"><span class="num">{c["num"]}</span><a class="c-t" href="{c["id"]}.html">{e(c["title"])}</a><span class="c-sq">{sq}</span><span class="c-n">{done}/{len(secs)}</span></li>'
+dec_open = [d for d in DECISIONS.values() if d["state"].lower() in ("proposed", "open", "pending")]
+dec_html = "".join(f'<li><b>{d["id"]}</b><span>{e(d["title"])}</span><small>{e(d["state"])} · {e(d["date"])}</small></li>' for d in sorted(dec_open, key=lambda d: d["id"], reverse=True)[:12])
+legend = "".join(f'<span><i class="sq q-{k}"></i>{cnt[k]} {l}</span>' for k, l in (("signed", "signed off"), ("draft", "draft"), ("waiting", "waiting on a decision"), ("open", "not written yet")))
+contents = head("Contents and status", "What the playbook holds and how settled each part is.") + topbar() + '<div class="shell">' + sidebar("contents") + f'''<main id="main"><section class="sec contents">
+<div class="sec-h"><span class="num">Contents</span><h1 class="c-h1">Contents and status</h1>
+<p class="c-sum">{cnt["signed"]} of {len(SECTIONS)} sections signed off · kit {ver}</p>
+<div class="legend">{legend}</div></div>
+<ol class="c-list">{rows}</ol>
+<p class="note">A section is signed off when every file it draws on is signed off in the kit and it has no open decision. Draft means it can be used, and says so. The squares link to each section. Status is read from the kit at build time, never set by hand.</p>
+{f'<h2 class="c-h2">Open decisions</h2><ul class="why-l dec">{dec_html}</ul>' if dec_html else ""}
+</section></main></div>''' + foot()
 
 # ---------------- downloads ----------------
 KD = OUT / "kit"; KD.mkdir(exist_ok=True)
@@ -461,8 +544,9 @@ home = head(B["title"], R(B["strapline"])) + topbar() + f'''<main id="main" clas
 <button class="search-big" type="button" data-search-open>Search the playbook <kbd>⌘K</kbd></button></div></section>
 {f'<section class="wrap"><h2 class="eyebrow">Popular assets</h2><div class="pops">{pops}</div></section>' if pops else ""}
 <section class="wrap"><section class="grp-s"><h2 class="eyebrow">Chapters</h2><div class="chs all">{chs}</div></section></section>
-<section class="wrap status"><p><b>Kit {ver}</b> · built {today} · {tally["kit"]} values and lines read from or checked against the kit.</p></section></main>''' + foot()
+<section class="wrap status"><p><b>Kit {ver}</b> · built {today} · {cnt["signed"]} of {len(SECTIONS)} sections signed off · {tally["kit"]} values and lines read from or checked against the kit · <a href="contents.html">Contents and status</a></p></section></main>''' + foot()
 pages["index"] = home
+pages["contents"] = contents
 
 if problems:
     print("Build stopped:\n  " + "\n  ".join(problems)); sys.exit(1)

@@ -437,6 +437,15 @@ def section(ch, s):
         from urllib.parse import quote
         subj = quote(f'{B["name"]} playbook: {ch["title"]} / {s["title"]} ({num})')
         sug = f'<a class="suggest" href="mailto:{e(B["suggest_to"])}?subject={subj}">Suggest a change</a>'
+    # The portal (Bathys): an Edit link per section, only once the brand turns it on in its manifest (brand.portal).
+    po = B.get("portal") or {}
+    if isinstance(po, dict) and po.get("url") and po.get("brand"):
+        import re as _re
+        from urllib.parse import quote
+        pu, pb = str(po["url"]).rstrip("/"), str(po["brand"])
+        if not _re.fullmatch(r"https://[a-z0-9.-]+", pu) or not _re.fullmatch(r"[a-z0-9-]{1,40}", pb):
+            sys.exit(f"brand.portal must be an https origin and a brand slug, got {pu!r} {pb!r}")
+        sug += f'<a class="suggest" href="{e(pu)}/b/{quote(pb)}/edit?c={quote(ch["id"])}&amp;s={quote(s["id"])}" rel="noopener">Edit</a>'
     why = f'''<details class="why"><summary>Why this?</summary><div class="why-b">
 <p class="why-sum">{info["n_kit"]} value{"s" if info["n_kit"] != 1 else ""} read from or checked against the kit, {info["n_local"]} line{"s" if info["n_local"] != 1 else ""} written for the playbook.</p>
 {f'<span class="eyebrow">Sources</span><ul class="why-l">{src_rows}</ul>' if src_rows else ""}

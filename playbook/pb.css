@@ -470,41 +470,60 @@ body.look{--noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 .look .sec,.look .ch-open,.look .foot3{position:relative;isolation:isolate}
 .look .sec::after,.look .ch-open::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--noise);opacity:calc(var(--grain) * .16);mix-blend-mode:multiply}
 
-/* top: quiet, on the page; Index opens the chapter list */
-.look .top{background:var(--s-page,var(--page));color:var(--ink);border-bottom:var(--rw) solid var(--line);padding:0 var(--mg)}
-.look .brand span{border-left-color:var(--line)}
-.look .toplinks{display:none}
-.look .search-btn{color:var(--ink);border-color:var(--line);min-width:0;gap:24px}
-.look .menu-btn{display:inline-flex;align-items:center;height:38px;padding:0 14px;background:transparent;color:inherit;border:1px solid currentColor;border-radius:6px;
-  font:var(--f-button);letter-spacing:0;text-transform:none}
-.look .menu-btn:hover{background:var(--ink);color:var(--page)}
-.look .demo-line{background:transparent;border-bottom:var(--rw) solid var(--line);font:var(--f-label);letter-spacing:0}
+/* no top bar: the page header carries the wordmark, then the dock menu (digital.css) shows once it has scrolled away */
+body.look{--top:0px}
+html:has(body.look){scroll-padding-top:88px}
+.look .demo-line{background:var(--s-chapter);color:var(--page);border:0;font:var(--f-label);letter-spacing:0}
+.look .pbprog{position:fixed;inset:0 0 auto;height:3px;z-index:60;pointer-events:none}
+.look .pbprog i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left center}
+.navigation-03.pbnav .bar-r{display:flex;height:100%;gap:6px}
+.navigation-03.pbnav .nsearch{height:100%;padding-inline:16px;border:1px solid currentColor;border-radius:var(--radius);font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.pbnav[data-open="true"] .nsearch{opacity:0;pointer-events:none}
+.navigation-03.pbnav{--open-width:780px;--panel-height:min(540px,calc(100dvh - 48px))}
+.navigation-03.pbnav .pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(7,auto);grid-auto-flow:column;column-gap:28px;font:400 36px/1.18 var(--serif)}
+.navigation-03.pbnav .socials{display:flex;flex-wrap:wrap;gap:0 24px}
+.navigation-03.pbnav .pages li{padding-bottom:.08em}
+.navigation-03.pbnav .pages a{white-space:nowrap}
+@media (max-width:767px){.navigation-03.pbnav{--panel-height:calc(100dvh - 24px)}.navigation-03.pbnav .pages{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row;font-size:28px;line-height:1.14}.navigation-03.pbnav .menu-content{padding:calc(var(--bar-height) + 20px) 24px 24px}}
+.look .menu-btn{display:none}
 
-/* the chapter list becomes the Index: a panel over the page */
-.look .shell{display:block}
-.look .side{position:fixed;top:var(--top);right:0;width:min(560px,100%);height:calc(100vh - var(--top));z-index:40;border:0;
-  background:var(--s-chapter);color:var(--page);padding:var(--mg);transform:translateX(102%);transition:transform .5s var(--ease);visibility:hidden}
-.look .side.open{transform:none;visibility:visible}
-.look .side a{font:var(--f-label);letter-spacing:0;border-bottom:var(--rw) solid color-mix(in srgb,var(--page) 22%,transparent);border-radius:0;padding:10px 0;margin:0}
-.look .side a b{color:color-mix(in srgb,var(--page) 55%,transparent)}
-.look .side a:hover,.look .side a[aria-current]{background:transparent;color:var(--page);text-decoration:underline;text-underline-offset:4px}
-.look .side .grp{color:color-mix(in srgb,var(--page) 55%,transparent);font:var(--f-label)}
-.look .side .secs{border-left:0;margin:0 0 6px 30px}
-.look .side .secs a{color:color-mix(in srgb,var(--page) 75%,transparent)}
-.look .side-foot{color:color-mix(in srgb,var(--page) 55%,transparent);font:var(--f-label)}
-@media (prefers-reduced-motion:reduce){.look .side{transition:none}}
+/* the side anchor nav: beside the pages, sticky, with the current section marked */
+.look .shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr)}
+.look .side{position:sticky;top:0;height:100vh;padding:calc(var(--mg) * 1.2) 20px 24px var(--mg);border-right:var(--rw) solid var(--line);background:var(--s-page)}
+.look .side a{font:var(--f-label);letter-spacing:0}
+.look .side .grp{font:var(--f-label);letter-spacing:0;text-transform:none}
+.look .side-foot{font:var(--f-label)}
+
+/* home: the wordmark over the picture, search front and centre */
+.look .lhero{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:var(--mg);color:var(--page);background:var(--s-chapter);overflow:hidden;isolation:isolate}
+.look .lh-bg{position:absolute;inset:0;z-index:-1;background:var(--img) center/cover}
+.look .lh-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(color-mix(in srgb,var(--shade) 30%,transparent),color-mix(in srgb,var(--shade) 30%,transparent) 45%,color-mix(in srgb,var(--shade) 72%,transparent))}
+.look .lh-top{display:flex;justify-content:space-between;font:var(--f-label)}
+.look .lh-wm{align-self:center;margin:0;line-height:0}
+.look .lh-wm .wm{width:100%;height:auto;color:var(--page)}
+.look .lh-foot{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gt);row-gap:20px;align-items:end}
+.look .lh-strap{grid-column:1/span 6;margin:0}
+.look .search-hero{grid-column:1/span 6;grid-row:2;display:flex;justify-content:space-between;align-items:center;height:64px;padding:0 18px 0 22px;border:0;border-radius:var(--radius);
+  background:var(--page);color:var(--ink);font:var(--f-intro);cursor:pointer;transition:background .3s var(--ease)}
+.look .search-hero:hover{background:color-mix(in srgb,var(--page) 88%,var(--ink))}
+.look .lh-intro{grid-column:8/span 5;grid-row:2;margin:0;max-width:44ch}
+
+/* the opener carries the way home */
+.look .ch-home{grid-column:1/-1;grid-row:1;display:flex;align-items:center;gap:14px;color:var(--page);text-decoration:none;margin-bottom:calc(var(--mg) * .8)}
+.look .ch-home .wm{height:22px;width:auto}
+.look .ch-home span{font:var(--f-label);border-left:var(--rw) solid color-mix(in srgb,var(--page) 40%,transparent);padding-left:14px}
 
 /* chapter opener */
-.look .ch-open{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:auto 1fr auto;column-gap:var(--gt);
+.look .ch-open{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:auto auto 1fr auto;column-gap:var(--gt);
   min-height:min(calc(100vh - var(--top)),56.25vw);padding:var(--mg);background-color:var(--s-chapter);color:var(--page);overflow:hidden}
-.look .ch-open h1{grid-column:1/span 6;grid-row:1;margin:0}
-.look .ch-secs{grid-column:8/span 4;grid-row:1;list-style:none;margin:calc(var(--mg) * .5) 0 0;padding:0;border-top:var(--rw) solid color-mix(in srgb,var(--page) 45%,transparent)}
+.look .ch-open h1{grid-column:1/span 6;grid-row:2;margin:0}
+.look .ch-secs{grid-column:8/span 4;grid-row:2;list-style:none;margin:calc(var(--mg) * .5) 0 0;padding:0;border-top:var(--rw) solid color-mix(in srgb,var(--page) 45%,transparent)}
 .look .ch-secs li{border-bottom:var(--rw) solid color-mix(in srgb,var(--page) 45%,transparent)}
 .look .ch-secs a{display:flex;gap:1.4em;padding:.55em .2em;text-decoration:none}
 .look .ch-secs a span{opacity:.6;min-width:2.2em}
 .look .ch-secs a:hover{text-decoration:underline;text-underline-offset:4px}
-.look .ch-blurb{grid-column:1/span 4;grid-row:2;align-self:center;margin:0;max-width:34ch}
-.look .ch-num{grid-column:1/-1;grid-row:2/4;justify-self:end;align-self:end;line-height:.8;margin:0;white-space:nowrap}
+.look .ch-blurb{grid-column:1/span 4;grid-row:3;align-self:center;margin:0;max-width:34ch}
+.look .ch-num{grid-column:1/-1;grid-row:3/5;justify-self:end;align-self:end;line-height:.8;margin:0;white-space:nowrap}
 
 /* a page: header band on the grid, then blocks on the grid */
 .look .sec{padding:calc(var(--mg) * 1.2) var(--mg) calc(var(--mg) * 2.4);border-bottom:var(--rw) solid var(--line);background-color:var(--s-page)}
@@ -588,7 +607,13 @@ body.look{--noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 .look .foot3 span:nth-child(3){grid-column:8/span 4}
 .look .pn{padding:var(--mg)}
 
+@media (max-width:1100px){
+  .look .shell{grid-template-columns:1fr}
+  .look .side{display:none}
+}
 @media (max-width:820px){
+  .look .lh-strap,.look .search-hero,.look .lh-intro{grid-column:1/-1;grid-row:auto}
+  .look .ch-home{margin-bottom:0}
   .look .sec-h>*,.look .sec-h .lab,.look .sec-h .lead,.look .sec-h .rule,.look .sec-meta{grid-column:1/-1;grid-row:auto}
   .look .blocks>*,.look .stn,.look .stairs,.look .statement,.look .manifesto,.look .note{grid-column:1/-1}
   .look .ch-open{min-height:80vh}

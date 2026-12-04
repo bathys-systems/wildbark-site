@@ -207,9 +207,25 @@ def head(title, desc, extra=""):
     fonts = f'<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?{e(gf)}&amp;display=swap" rel="stylesheet">' if gf else ""
     return f'''<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)} · {e(B["name"])} {e(B["title"].lower())}</title><meta name="description" content="{e(desc)}">{robots}{fonts}
-<link rel="stylesheet" href="pb.css?v=@V@">{extra}<link rel="icon" href="../favicon.ico" sizes="any"></head><body{' class="look"' if LOOK else ""}>'''
+<link rel="stylesheet" href="pb.css?v=@V@">{'<link rel="stylesheet" href="digital.css?v=@V@">' if LOOK and "digital.css" not in extra else ""}{extra}<link rel="icon" href="../favicon.ico" sizes="any"></head><body{' class="look"' if LOOK else ""}>'''
+
+def dock_nav():
+    """The site's dock menu (navigation-03), shown after the page header, with search added (D-093)."""
+    pages = "".join(f'<li><a href="{c["id"]}.html" data-nav-page-word><span class="word">{e(c["title"])}</span></a></li>' for c in CH)
+    smalls = [("contents.html", "Contents and status"), ("downloads.html", "Downloads")]
+    if B.get("site"): smalls.append((B["site"]["href"], B["site"]["label"]))
+    if B.get("credit"): smalls.append((B["credit"]["href"], B["credit"]["label"] + " ↗"))
+    sm = "".join(f'<li><a href="{e(h)}" data-nav-social-word><span class="word">{e(t)}</span></a></li>' for h, t in smalls)
+    return f'''<div class="pbprog" aria-hidden="true"><i></i></div>
+<div class="navigation-03 pbnav" data-navigation-03 data-open="false"><button class="backdrop" type="button" data-nav-backdrop aria-label="Close menu" tabindex="-1"></button>
+<nav class="dock" aria-label="Playbook"><div class="menu-shell" id="pb-panel" data-nav-panel aria-hidden="true" inert><div class="surface" data-nav-surface><div class="menu-content" data-nav-content>
+<ul class="pages">{pages}</ul><span class="divider" data-nav-divider aria-hidden="true"></span><ul class="socials">{sm}</ul></div></div></div>
+<div class="bar"><a class="logo" href="index.html" aria-label="{e(B["name"])} playbook, home">{WM}</a><span class="bar-r"><button class="nsearch" type="button" data-search-open aria-label="Search the playbook">Search</button>
+<button class="toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="pb-panel"><span class="label-clip" aria-hidden="true"><span class="label-track"><span>Menu</span><span>Close</span></span></span></button></span></div></nav></div>'''
 
 def topbar():
+    if LOOK:
+        return '<a class="skip" href="#main">Skip to content</a>' + (f'<div class="demo-line">{e(B["demo_line"])}</div>' if B.get("demo_line") else "") + dock_nav()
     links = [(c["id"], c["title"]) for c in CH if c["group"] != "Assets"][:4]
     nav = "".join(f'<a href="{i}.html">{e(t)}</a>' for i, t in links) + '<a href="downloads.html">Downloads</a>' + \
         (f'<a href="{e(B["site"]["href"])}">{e(B["site"]["label"])} ↗</a>' if B.get("site") else "")
@@ -233,6 +249,7 @@ def sidebar(cur):
     out.append(f'</ol></nav><p class="side-foot">Kit {ver}<br>Built from the kit. Never edited by hand.</p></aside>')
     return "".join(out)
 
+DOCKJS = '<script src="js/gsap.min.js"></script><script src="js/CustomEase.min.js"></script><script src="js/dock.js?v=@V@"></script>'
 def foot(js=""):
     credit = f' · <a href="{e(B["credit"]["href"])}" target="_blank" rel="noopener">{e(B["credit"]["label"])} ↗</a>' if B.get("credit") else ""
     site = f' · <a href="{e(B["site"]["href"])}">{e(B["site"]["label"])}</a>' if B.get("site") else ""
@@ -242,7 +259,7 @@ def foot(js=""):
 <div class="search" data-search hidden><div class="search-box" role="dialog" aria-modal="true" aria-label="Search the playbook">
 <input type="search" placeholder="Search the playbook…" data-search-input autocomplete="off"><ol data-search-results></ol>
 <p class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move, <kbd>↵</kbd> to open, <kbd>esc</kbd> to close</p></div></div>
-<div class="toast" data-toast role="status" aria-live="polite"></div><script src="pb.js?v=@V@"></script>{js}{BEACON}</body></html>'''
+<div class="toast" data-toast role="status" aria-live="polite"></div>{DOCKJS if LOOK and "dock.js" not in js else ""}<script src="pb.js?v=@V@"></script>{js}{BEACON}</body></html>'''
 
 # ---------------- blocks ----------------
 def note(b): return f'<p class="note">{T(b["note"])}</p>' if b.get("note") else ""
@@ -502,11 +519,12 @@ for i, ch in enumerate(CH):
          (f'<a class="nx" href="{nxt["id"]}.html"><small>Next</small>{nxt["num"]} {e(nxt["title"])}</a>' if nxt else "<span></span>") + "</nav>"
     SEARCH.append({"t": ch["title"], "c": "Chapter", "u": f'{ch["id"]}.html', "x": R(ch["blurb"]), "n": ch["num"]})
     extra_css = '<link rel="stylesheet" href="digital.css?v=@V@">' if "digital" in NEEDS else ""
-    extra_js = '<script src="js/gsap.min.js"></script><script src="js/CustomEase.min.js"></script><script src="js/dock.js?v=@V@"></script>' if "digital" in NEEDS else ""
-    pages[ch["id"]] = head(ch["title"], R(ch["blurb"]), extra_css) + topbar() + '<div class="shell">' + sidebar(ch) + \
-        (f'<main id="main"><header class="ch-open"><h1 class="r-chapter_title">{e(ch["title"])}</h1><ol class="ch-secs r-label">' +
+    extra_js = '<script src="js/gsap.min.js"></script><script src="js/CustomEase.min.js"></script><script src="js/dock.js?v=@V@"></script>' if "digital" in NEEDS and not LOOK else ""
+    opener = (f'<header class="ch-open"><a class="ch-home" href="index.html" aria-label="{e(B["name"])} playbook, home">{WM}<span>{e(B["title"])}</span></a><h1 class="r-chapter_title">{e(ch["title"])}</h1><ol class="ch-secs r-label">' +
          "".join(f'<li><a href="#{x["id"]}"><span>{int(ch["num"])}.{j + 1}</span>{e(x.get("nav", x["title"]))}</a></li>' for j, x in enumerate(ch["sections"])) +
-         f'</ol><p class="ch-blurb r-intro">{T(ch["blurb"])}</p><span class="ch-num r-chapter_numeral" aria-hidden="true">{ch["num"]}</span></header>' if LOOK else
+         f'</ol><p class="ch-blurb r-intro">{T(ch["blurb"])}</p><span class="ch-num r-chapter_numeral" aria-hidden="true">{ch["num"]}</span></header>') if LOOK else ""
+    pages[ch["id"]] = head(ch["title"], R(ch["blurb"]), extra_css) + topbar() + opener + '<div class="shell">' + sidebar(ch) + \
+        ('<main id="main">' if LOOK else
          f'<main id="main"><header class="ch-hero" style="--img:url({img(ch["image"])})"><div><span class="num">{ch["num"]} · {e(ch["group"])}</span><h1>{e(ch["title"])}</h1><p>{T(ch["blurb"])}</p></div></header>') + \
         secs + pn + "</main></div>" + foot(extra_js)
 
@@ -592,9 +610,13 @@ for p in M.get("popular", []):
     art, cls = pop_art(p["art"]); pops += f'<a class="pop {cls}" href="{e(p["to"])}"><div class="pop-art">{art}</div><h3>{T(p["title"])}</h3><p>{T(p["text"])}</p></a>'
 chs = "".join(f'<a class="chc" href="{c["id"]}.html"><div class="chc-img" style="--img:url({img(c["image"])})"></div><span class="grp-tag">{e(c["group"])}</span><span class="num">{c["num"]}</span><h3>{e(c["title"])}</h3><p>{T(c["blurb"])}</p></a>' for c in CH)
 mos = "".join(f'<div style="--img:url({img(m)})"></div>' for m in B.get("hero_images", []))
-home = head(B["title"], R(B["strapline"])) + topbar() + f'''<main id="main" class="home"><section class="hhero"><div class="mosaic">{mos}</div>
-<div class="hh-txt"><span class="eyebrow">{e(B["title"])} · kit {ver}</span><h1>{T(B["strapline"])}</h1><p>{T(B["intro"])}</p>
-<button class="search-big" type="button" data-search-open>Search the playbook <kbd>⌘K</kbd></button></div></section>
+hero_look = f'''<section class="lhero"><div class="lh-bg" style="--img:url({img(B.get("hero_images", [TH.get("photo", "")])[0])})"></div>
+<div class="lh-top"><span>{e(B["title"])}</span><span>Kit {e(ver)}</span></div><h1 class="lh-wm" aria-label="{e(B["name"])} {e(B["title"].lower())}">{WM}</h1>
+<div class="lh-foot"><p class="lh-strap r-statement_small">{T(B["strapline"])}</p>
+<button class="search-hero" type="button" data-search-open><span>Search the playbook</span><kbd>⌘K</kbd></button><p class="lh-intro r-intro">{T(B["intro"])}</p></div></section>'''
+home = head(B["title"], R(B["strapline"])) + topbar() + f'''<main id="main" class="home">{hero_look if LOOK else ""}{"" if LOOK else '<section class="hhero"><div class="mosaic">' + mos + '</div>'}
+{"" if LOOK else f'<div class="hh-txt"><span class="eyebrow">{e(B["title"])} · kit {ver}</span><h1>{T(B["strapline"])}</h1><p>{T(B["intro"])}</p>'}
+{"" if LOOK else '<button class="search-big" type="button" data-search-open>Search the playbook <kbd>⌘K</kbd></button></div></section>'}
 {f'<section class="wrap"><h2 class="eyebrow">Popular assets</h2><div class="pops">{pops}</div></section>' if pops else ""}
 <section class="wrap"><section class="grp-s"><h2 class="eyebrow">Chapters</h2><div class="chs all">{chs}</div></section></section>
 <section class="wrap status"><p><b>Kit {ver}</b> · built {today} · {cnt["signed"]} of {len(SECTIONS)} sections signed off · {tally["kit"]} values and lines read from or checked against the kit · <a href="contents.html">Contents and status</a></p></section></main>''' + foot()

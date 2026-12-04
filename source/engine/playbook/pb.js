@@ -16,6 +16,14 @@
   // sidebar (mobile) + active section
   const side = $('[data-side]'), sb = $('[data-side-toggle]');
   if (sb && side) sb.addEventListener('click', () => { const o = side.classList.toggle('open'); sb.setAttribute('aria-expanded', o); });
+
+  // the dock menu shows once the page header has scrolled away; the bar along the top shows how far down the page you are
+  const nav = window.WBNav, hdr = $('.ch-open, .lhero'), prog = $('.pbprog i');
+  const onScroll = () => {
+    if (nav && !nav.isOpen()) nav.show(!hdr || scrollY > hdr.offsetHeight * 0.8);
+    if (prog) { const h = document.documentElement.scrollHeight - innerHeight; prog.style.transform = `scaleX(${h > 0 ? Math.min(scrollY / h, 1) : 0})`; }
+  };
+  if (nav || prog) { addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll(); }
   // the Index closes on Escape and when a link in it is followed
   const closeSide = () => { if (side && side.classList.contains('open')) { side.classList.remove('open'); if (sb) { sb.setAttribute('aria-expanded', false); sb.focus(); } } };
   document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeSide(); });

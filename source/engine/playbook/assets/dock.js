@@ -4,8 +4,7 @@
    (window.WBNav.show), and it folds itself away 1.5s after the pointer leaves. */
 gsap.registerPlugin(CustomEase);
 
-function navigation03(scope = document) {
-  const root = scope.querySelector("[data-navigation-03]");
+function navigation03(root, main = true) {
   if (!root) return () => {};
   if (typeof root.navigation03Cleanup === "function") root.navigation03Cleanup();
 
@@ -176,7 +175,7 @@ function navigation03(scope = document) {
   };
   root.navigation03Cleanup = cleanup;
 
-  window.WBNav = {
+  if (main) window.WBNav = {
     open, close,
     isOpen: () => isOpen,
     show: (on) => { if (!on && isOpen) return; root.classList.toggle("shown", !!on); },
@@ -184,7 +183,10 @@ function navigation03(scope = document) {
   return cleanup;
 }
 
+// Every dock on the page gets its own controls; the first one is the page's menu (window.WBNav).
 (() => {
-  const cleanup = navigation03();
-  window.addEventListener("pagehide", cleanup, { once: true });
+  document.querySelectorAll("[data-navigation-03]").forEach((root, i) => {
+    const cleanup = navigation03(root, i === 0);
+    window.addEventListener("pagehide", cleanup, { once: true });
+  });
 })();

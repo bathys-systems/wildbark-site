@@ -1,0 +1,6 @@
+
+# Fonts never go in a repo (kit rule)
+*.woff
+*.woff2
+*.otf
+*.ttf

@@ -1,0 +1,268 @@
+501	Type, label ink, chapter pages.
+501	The page. Paper, posters, fields.
+501	The second light ground. Clean pages, packaging artwork, the can label.
+502	Manifesto fields, dark tiles.
+502	Accent only. The dot on the can, the Finger Lime band.  Never a background.
+004	Made for the middle
+004	Say what's in it
+004	On the side of the work
+004	Out of the studio
+004	The 3pm slump
+004	Second wind
+004	The blank wall
+004	Briefs
+004	Drafts
+004	Deadlines
+004	Specimen
+004	Flash
+004	Close up
+004	Named plainly
+004	Native
+004	Studied for
+004	Notebooks
+004	Pencils
+004	Pin-ups
+004	Workshops
+004	Tangents
+004	The room
+004	Fields
+004	Salt flats
+004	Terraces
+004	Dusk
+004	Walking
+004	Mid-thought
+001	There's a point in every working day when the coffee is done and the thinking isn't.
+001	That's when you open one.
+002	Wildbark makes Ideas Seltzer: a non-alcoholic sparkling stack for people who think for a living. Four cans, each called by its lead flavour.
+002	This playbook is how the brand gets made: the words, the look and the rules a person or an agent can produce from. Wildbark is a demo brand. Nothing is for sale.
+003	Dry
+003	Curious
+003	Straight
+003	Generous
+003	Native
+004	Four mechanics, each a short brief for anyone making something: a photographer, an illustrator, a writer or an agent.
+004	Pick one, read its words, then make the piece. Every image in the library belongs to at least one.
+101	A can of Ideas Seltzer in every studio fridge, next to the sparkling water and the cold brew.
+101	Make a drink worth opening when you have to think of something good, and never once promise that it will.
+102	The single thought every piece comes back to.
+103	Four things that hold the brand up. Every piece should stand on at least one.
+103	Made for the middle
+103	Not the morning coffee, not the knock-off drink. The 3pm meeting, the blank wall, the brief that's still open. Light enough to have a second one.
+103	A different kind of energy
+103	Always the same five, stacked for creative energy: Pine Bark, Lion's Mane, Creatine, Taurine and L-Theanine. We don't promise what happens next.
+103	On the side of the work
+103	Drafts, briefs, tangents, deadlines. No sunrise, no glow, no balance. Every can is called by its lead flavour.
+103	Out of the studio
+103	Ideas turn up in the shower, a field, a ferry, a terrace. Our pictures go where thinking happens, with real people caught mid-thought.
+104	What we won't compromise on, even when it would be easier.
+104	Say it straight
+104	If it's in the can, we name it. If the research is early, we say early. If we can't back it, it doesn't go out.
+104	Take the work seriously, not ourselves
+104	The jokes are about meetings and briefs, never the people in them. Said flat, never winking.
+104	Native first
+104	Every can carries an Australian native: Finger Lime, Davidson Plum, Rosella. We say where they're from and why they're in there.
+104	Make it worth keeping
+104	A can, a poster, a cap. If someone wouldn't keep it, we haven't finished it.
+105	If Wildbark walked into the studio, this is who it would be.
+105	Dry.
+105	Funny the way a good colleague is funny: once, quietly, then back to work.
+105	Curious.
+105	Notices the odd ingredient, the strange tree, the better way round.
+105	Straight.
+105	Names things. Doesn't oversell. Doesn't hide behind small print.
+105	Generous.
+105	Hands one around. Made for the room, not the hero.
+20x	The one with the blank page
+20x	A designer, writer or strategist with a deadline. Has had two coffees.
+20x	24 to 45 · studios, agencies and home offices
+20x	Drinks that promise too much. Energy drinks that feel like the gym. Functional drinks that talk like a meditation app.
+20x	It's for the exact hour they're stuck, and it says what's in it without the sermon.
+20x	A line that makes them laugh once and nod once. Something to wear that says what they do.
+20x	Ingredient posters, social, the Creative Department cap, the tee
+20x	Finger Lime, Yuzu
+20x	The one running the room
+20x	A strategist, creative director or founder who runs sessions. Knows the slump is coming.
+20x	30 to 55 · meeting rooms, workshops, offsites
+20x	The second half of the brainstorm. Catering that's all sugar. Nothing for the people off coffee.
+20x	One mixed box covers a whole session and gives the room something to talk about.
+20x	A prop that restarts the room without a speech.
+20x	The Brainstorm Box, a workshop pack with notebooks and pencils, the jumper
+20x	Black Cherry, Rosella
+20x	The studio manager
+20x	Orders the drinks for a studio or office. Gets blamed if they're bad.
+20x	25 to 50 · studios and offices
+20x	Drinks nobody finishes. Minimum orders. Claims on a can someone will argue with.
+20x	One box, easy reorder, and every claim on it is backed.
+20x	A fridge people comment on.
+20x	The monthly box, a fridge decal, a poster set for the studio wall
+20x	The mixed box
+20x	The corner stockist
+20x	Runs a cafe or bottle shop in a part of town full of agencies.
+20x	28 to 60 · inner-city shopfronts
+20x	New drinks that need explaining. Claims they'd have to defend. No support material.
+20x	The can explains itself and the shelf card does the rest.
+20x	Something the regulars haven't seen, that sells through.
+20x	Shelf card, fridge wobbler, a tote for the counter
+20x	Singles and 4-packs
+20x	The backer
+20x	An investor, distributor or brand partner deciding whether Wildbark is real.
+20x	A meeting, a deck, a sample pack on the desk
+20x	Functional drinks that are all claim and no brand. Brands that only exist as a logo.
+20x	A finished system: range, pack, voice, imagery and a playbook any team can produce from.
+20x	Proof it already looks like a brand people want to be seen with.
+20x	This playbook, a one-page brand sheet, a four-can sample pack, the merch
+20x	All four
+201	Who we talk to, in order. When a piece can only speak to one, it speaks to the person with the blank page.
+200	Five people. The first two are who every public piece is written for. All are invented for the demo; no research sits behind them yet.
+207	Who we're built for, who we aren't, and the moment they go looking.
+207	People who think for a living, and the places that keep them stocked.
+207	The gym, the all-nighter, kids, or anyone after a cure.
+207	A new brief. A workshop on the calendar. A fridge order due. A gap on the shelf.
+207	For people who think for a living, at the point in the day when the good idea hasn't turned up yet.
+301	Four rules for every line. Full rules live in the kit, voice-and-tone.md.
+301	Short and flat.
+301	One idea a line. Full stops, not exclamation marks.
+301	About the work.
+301	Briefs, drafts, walls, deadlines. Never wellness.
+301	Name the ingredient.
+301	Say what it is and what it's for, in plain words.
+301	One joke, then stop.
+301	If a line needs a second gag, cut the first.
+302	The category talks like a wellness app or a gym. We talk like the person at the next desk.
+302	The left column is the habit we avoid. Never use those lines.
+302	Unlock your creative potential.
+302	Good ideas, lightly carbonated.
+302	Fuel your flow state.
+302	For the second half of the brainstorm.
+302	Clinically proven to boost focus.
+302	Maritime Pine Bark. Studied for memory and clearer thinking.
+302	Your daily ritual for balance and glow.
+302	Something to open at 3pm that isn't a third coffee.
+302	Supercharge your brain.
+302	Same five, every flavour.
+303	What each audience needs Wildbark to do. Lead with this, then the line.
+303	The one with the blank page
+303	They need Wildbark to give the stuck hour a reason to get up.
+303	The one running the room
+303	They need Wildbark to restart the room without a speech.
+303	The studio manager
+303	They need Wildbark to fill the fridge with something people talk about.
+303	The corner stockist
+303	They need Wildbark to sell itself from the shelf.
+303	The backer
+303	They need Wildbark to show it's a brand, not just a can.
+303	Everyone
+303	They need Wildbark to be honest about what's in it.
+304	One-liners say what we are. Hero statements are written for one person at a time.
+304	Product
+304	Wildbark makes Ideas Seltzer: a non-alcoholic sparkling stack for people who think for a living.
+304	Stance
+304	It has Pine Bark, Lion's Mane, Creatine, Taurine and L-Theanine in it. What happens next is up to you.
+304	Ritual
+304	Most drinks are for winding up or winding down. This one is for the bit in between.
+304	For the blank page
+304	Good ideas, lightly carbonated.
+304	For the room
+304	For the second half of the brainstorm.
+304	For the fridge
+304	One box. Twelve cans. Enough for the week.
+304	For the shelf
+304	Not an energy drink. A creative energy drink.
+304	For the backer
+304	Four cans, one system, and a brand people already want on their wall.
+305	Each keeps its full stop and appears once per piece.
+305	The can lines (front, seam, side) are locked in the pack chapter.
+305	A different kind of energy.
+305	For the second half of the brainstorm.
+306	Use it whole or not at all.
+306	We started Wildbark because we believe in the good idea: the one that turns up late, after all the bad ones, and changes the whole job. We believe it is made, not found. It’s made from years of practice and one more hour at the desk, from the pin-up wall and the crit, and from the drafts nobody will ever see. When everyone wants the answer by Friday, we are on the side of the people still working it out. So we made the working-out our research, and we built a drink for it, because people who have done the work deserve some research and development of their own: the architects, the designers, the artists, and anyone else with a studio and something due.
+306	Open one, and get back to it.
+307	The loudest bit of the voice. One per can, on the side of the can and on every piece about that can. It describes the taste and claims nothing.
+307	Pattern: tastes like [the flavour as a character] did [two small things] and [ended up somewhere creative]. Lower case, as on the can. Never on stack or ingredient pieces. Never two cans in one frame of a campaign.
+405	Don't stretch it
+405	Don't squash it
+405	Don't rotate it
+405	Don't outline it
+405	Don't add a shadow
+405	Don't use a flavour colour
+405	Don't retype it
+405	Don't lose the contrast
+405	Don't crowd it
+405	Don't fill it with a gradient
+401	Wildbark is one drawn wordmark, a sharp serif with a trademark. It is the main sign-off on everything we make.
+401	Use the master files only. Never retype it in a font, outline it, or rebuild it.
+403	The same mark from a billboard to a cap tag. Below 80 px on screen, use the badge instead.
+404	Four tones: ice, sapwood, charcoal and bark. Let the background choose the tone.
+404	The wordmark never takes a flavour colour, even on a flavour piece. Flavour lives on the can and behind it.
+405	The mark only works if it's left alone. Ten ways to break it, none of them allowed.
+406	The W over the bark texture. For the cap, the social avatar and anywhere under 80 px.
+406	One master component, Brand/Badge. Square for print and pack, clipped round for avatars.
+407	Four tonal layers of real bark, each at 35%, stacked so it softens toward the edges.
+407	One brand tone at a time, behind type or as a field. Master: Brand/Bark texture.
+408	Keep clear space equal to the height of the W. Smallest: 80 px wide on screen, 20 mm in print.
+408	On every format the mark sits on the grid margin, bottom left or top left. Never centred on a photo.
+501	Backgrounds are bark, sapwood, or sapwood with grain. Nothing else goes big.
+501	Green is an accent only: the dot on the can and the Finger Lime band. Never a background.
+504	Each can owns one pair: a light top and a deep bottom. They live on the can and behind it.
+504	Never on the wordmark, never on body type.
+505	Light to deep, top to bottom, with grain over it. This is the field behind every can.
+506	Type and background pairs that pass. Contrast is worked out from the hex values.
+506	4.5 : 1 or more is safe for small type. Everything here clears it.
+702	Square 1:1
+702	Feed 4:5
+702	Story 9:16
+702	Wide 16:9
+702	Landscape ad
+702	Poster
+701	Every format runs the same 12 × 12 grid. The margin is 5.5% of the short edge, the gutter a quarter of the margin.
+701	Text, images and the wordmark start and stop on grid lines. A module is one column by one row.
+702	Six sizes cover everything we make. Each has its own grid style with the margin worked out.
+703	On portrait formats the wordmark runs up the edge, exactly six rows long: half the grid. It sits in one of four corners.
+705	Some layouts need the wordmark flat. It is then four columns wide and starts on column 1, 5 or 9.
+709	The same templates with real copy. One flavour per piece, and that flavour's line only.
+709	Change the copy in the template's properties. The layout holds.
+801	Every picture belongs to one of five series. Pick the series first, then the shot.
+801	All of them live as components on the Image library page, ready to drop in.
+801	Ingredient at dusk
+801	One ingredient, extreme macro, flash, dusk sky.
+801	Ingredient in daylight
+801	The same specimens on open blue sky.
+801	Can in hand
+801	A real hand, the can at true size, face out of frame.
+801	In the wild
+801	Where thinking happens away from a desk. Candid, never posed.
+801	In the studio
+801	Real studios with real mess. Faces hidden or turned away.
+802	Extreme macro, focus-stacked, hit with on-camera flash against a dusk sky. One ingredient, stem and all.
+802	Each ingredient gets its own sky and landscape. Never the same background twice.
+808	Our pictures look shot on a compact film camera: hard flash, movement, natural colour. That gives them their grain. They get no noise on top.
+808	Add Noise/Image only to a picture that feels too polished, to grit it up. On a filmic picture it dulls the colour.
+904	Show each can on its own flavour gradient with Noise/Image over it. Label straight on, light from the top left.
+903	Same master, four sets of values: band colour, tasting note, flavour line and barcode. Switch the Can mode and the label rebuilds itself.
+902	The 250ml label and the job of each panel. Proportions, faces and sizes hold for every can.
+902	A green dot marks a field that changes per flavour. Everything else is fixed.
+902	01 Seam
+902	This makes more · Ideas come and go
+902	02 Front
+902	Wordmark over bark. Ideas Seltzer with [flavour].
+902	03 Side strip
+902	Good ideas · [tasting note] · lightly carbonated
+902	04 Back
+902	The story, the serve, the nutrition panel.
+902	05 Active band
+902	The five actives, set on the flavour colour.
+902	06 Barcode and QR
+902	Barcode per can. QR: Enter Wildbark world.
+1003	The feed alternates: an ingredient, a moment, a line of type. Never two of the same kind side by side.
+1003	Each post is a template from the Social page, scaled down. One master per format and kind.
+1004	Things worth keeping, each with one job. Wordmark, badge or a single line, never all three.
+1004	Tones only: cream on brown, brown on cream, white on charcoal. Print sizes are starting points for the maker.
+1004	Cap
+1004	Creative Department cap. Badge, front panel, 55 mm.
+1004	Tee
+1004	"DEPARTMENT of RESEARCH and DEVELOPMENT of GOOD IDEAS" across the back, 260 mm.
+1004	Heavyweight jumper
+1004	Wordmark, chest, 90 mm.
+1004	Thinkers Chair
+1004	Folding chair. Wordmark on the canvas back.
+002	This playbook is how the brand gets made: the words, the look and the rules a person or an agent can produce from. Wildbark is a demo brand. Nothing is for sale.

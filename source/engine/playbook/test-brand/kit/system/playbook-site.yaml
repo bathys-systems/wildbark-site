@@ -1,0 +1,103 @@
+brand:
+  name: Morrow
+  title: Brand playbook
+  strapline: How Morrow shows up.
+  intro: "A test brand, made up to check the playbook engine carries over. Morrow sells loose-leaf tea."
+  demo_line: "Morrow is a made-up brand, used to test the playbook engine."
+  version_from: brand.yaml
+  images: ../img/
+  hero_images: [a.jpg, b.jpg, c.jpg, d.jpg]
+  noindex: true
+theme:
+  ink: {t: "#1d2a33", src: foundations/visual/colour.md}
+  page: {t: "#eef1ee", src: foundations/visual/colour.md}
+  paper: "#ffffff"
+  dark: "#16222a"
+  mute: ["#55656e", "#7d8c94", "#aab6b5", "#cfd8d6"]
+  danger: "#b3322a"
+  serif: "'Fraunces',Georgia,serif"
+  sans: "'Inter',Helvetica,Arial,sans-serif"
+  google_fonts: ["Fraunces:opsz@9..144", "Inter:wght@400;500"]
+  radius: 10px
+  ease: "cubic-bezier(.3,.8,.3,1)"
+  photo: a.jpg
+marks:
+  wordmark: assets/logo-files/morrow-wordmark.svg
+  tones: [[ink, Ink, "#1d2a33"], [mist, Mist, "#eef1ee"]]
+products:
+  label: tea
+  items:
+    - {id: eg, name: Early Grey, flavour: {md: foundations/product/range.md, section: Early Grey, field: Blend}, note: {md: foundations/product/range.md, section: Early Grey, field: Note}, swatch: {md: foundations/visual/colour.md, row: Early Grey, col: 1}, top: {md: foundations/visual/colour.md, row: Early Grey, col: 2}, bottom: {md: foundations/visual/colour.md, row: Early Grey, col: 3}, key_visual: a.jpg}
+    - {id: lt, name: Low Tide, flavour: {md: foundations/product/range.md, section: Low Tide, field: Blend}, note: {md: foundations/product/range.md, section: Low Tide, field: Note}, swatch: {md: foundations/visual/colour.md, row: Low Tide, col: 1}, top: {md: foundations/visual/colour.md, row: Low Tide, col: 2}, bottom: {md: foundations/visual/colour.md, row: Low Tide, col: 3}, key_visual: b.jpg}
+    - {id: he, name: Hearth, flavour: {md: foundations/product/range.md, section: Hearth, field: Blend}, note: {md: foundations/product/range.md, section: Hearth, field: Note}, swatch: {md: foundations/visual/colour.md, row: Hearth, col: 1}, top: {md: foundations/visual/colour.md, row: Hearth, col: 2}, bottom: {md: foundations/visual/colour.md, row: Hearth, col: 3}, key_visual: c.jpg}
+type:
+  styles: {md: foundations/visual/type.md, table: Style, cols: {name: 0, face: 1, size: 2, lh: 3, tr: 4, case: 5, use: 6}}
+  serif_match: Fraunces
+  sample: Slow mornings, steeped properly.
+downloads:
+  readme: "Use the files as supplied."
+  kits:
+    - {id: logo, file: morrow-logo-kit.zip, title: Logo kit, text: "The wordmark in two tones.", formats: "SVG · PNG", image: d.jpg}
+    - {id: colour, file: morrow-colour-kit.zip, title: Colour kit, text: "Every colour, in ASE, CSS and JSON.", formats: "ASE · CSS · JSON", image: b.jpg}
+popular:
+  - {to: logo.html, title: Logo, text: Two tones, art: wordmark}
+  - {to: colour.html, title: Colour, text: Copy any value, art: palette}
+  - {to: type.html, title: Type, text: Fraunces · Inter, art: type}
+chapters:
+  - id: brand
+    title: Brand
+    group: Our brand
+    image: a.jpg
+    blurb: "What Morrow is for."
+    sections:
+      - {id: idea, title: The idea, blocks: [{type: hero_line, image: b.jpg, text: {t: "Slow mornings, steeped properly.", src: foundations/voice/claims.md}}]}
+      - id: values
+        title: Values
+        blocks: [{type: cards, cols: 3, items: [{title: Steep it right, text: "Every tin says how long and how hot."}, {title: Loose leaf only, text: "No bags, no dust."}, {title: Say where from, text: "Every tea names its garden."}]}]
+  - id: voice
+    title: Voice
+    group: Voice
+    image: c.jpg
+    blurb: "Calm, specific, unhurried."
+    sections:
+      - {id: notes, title: Tasting notes, lead: "One per tea.", blocks: [{type: product_notes, meta: [flavour], copy: Copy the note}]}
+      - {id: say, title: Say this, not that, blocks: [{type: not_say, head: [Not that, Say this], rows: [[Detox your mornings., "Slow mornings, steeped properly."]]}]}
+  - id: logo
+    title: Logo
+    group: Visual identity
+    image: d.jpg
+    blurb: "One wordmark, two tones."
+    sections:
+      - {id: wordmark, title: Wordmark, blocks: [{type: logo_stage, grounds: [[Mist, "#eef1ee", "#1d2a33"], [Ink, "#1d2a33", "#eef1ee"], [Photo, photo, "#ffffff"]], download: logo}]}
+      - {id: misuse, title: Misuse, blocks: [{type: misuse, retype_as: Morrow, bad_colour: "#a8552e", items: [[stretch, "Don't stretch it"], [rotate, "Don't rotate it"], [colour, "Don't recolour it"], [shadow, "Don't add a shadow"], [retype, "Don't retype it"]]}]}
+  - id: colour
+    title: Colour
+    group: Visual identity
+    image: b.jpg
+    blurb: "Ink and mist, and one colour per tea."
+    sections:
+      - {id: core, title: Core, blocks: [{type: swatches, items: [[Ink, {t: "#1d2a33", src: foundations/visual/colour.md}, Type, primary], [Mist, {t: "#eef1ee", src: foundations/visual/colour.md}, The page, primary]]}]}
+      - {id: teas, title: Tea colours, blocks: [{type: product_colours}]}
+      - {id: pairs, title: Pairings, blocks: [{type: contrast, sample: Slow mornings., start: ["#eef1ee", "#1d2a33"], palette: [[Ink, "#1d2a33"], [Mist, "#eef1ee"], [White, "#ffffff"]]}]}
+  - id: type
+    title: Type
+    group: Visual identity
+    image: c.jpg
+    blurb: "Fraunces talks, Inter labels."
+    sections:
+      - {id: tester, title: Try the type, blocks: [{type: type_tester, start: Display/L, start_sans: Body/M}]}
+      - {id: scale, title: The scale, blocks: [{type: type_scale}]}
+  - id: digital
+    title: Digital
+    group: Product
+    image: a.jpg
+    blurb: "The site's moving parts."
+    sections:
+      - {id: list, title: The tea list, blocks: [{type: product_list, title: Pick a tea., action: Brew}]}
+      - {id: buttons, title: Buttons, blocks: [{type: buttons, primary: Shop teas, ghost: Our gardens, action: Brew, links: [Teas, Gardens, Journal]}]}
+  - id: downloads
+    title: Downloads
+    group: Assets
+    image: d.jpg
+    blurb: "Logo and colour kits."
+    sections: [{id: kits, title: Kits, blocks: [{type: downloads}]}]

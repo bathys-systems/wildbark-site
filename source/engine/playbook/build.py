@@ -162,6 +162,9 @@ def is_dark(h): r, g, b = rgb(h); return (0.299 * r + 0.587 * g + 0.114 * b) < 1
 def slug(n): return re.sub(r"[^a-z0-9]+", "-", n.lower()).strip("-")
 
 # ---------------- page furniture ----------------
+_tok = B.get("analytics", {}).get("cloudflare_token", "") if isinstance(B.get("analytics"), dict) else ""
+if _tok and not re.fullmatch(r"[0-9a-f]{32}", _tok): problems.append("brand.analytics.cloudflare_token must be 32 hex characters")
+BEACON = f"""<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "{_tok}"}}'></script>""" if _tok else ""
 CH = M["chapters"]
 for i, c in enumerate(CH): c["num"] = f"{i:02d}"
 SEARCH = []
@@ -206,7 +209,7 @@ def foot(js=""):
 <div class="search" data-search hidden><div class="search-box" role="dialog" aria-modal="true" aria-label="Search the playbook">
 <input type="search" placeholder="Search the playbook…" data-search-input autocomplete="off"><ol data-search-results></ol>
 <p class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move, <kbd>↵</kbd> to open, <kbd>esc</kbd> to close</p></div></div>
-<div class="toast" data-toast role="status" aria-live="polite"></div><script src="pb.js?v=@V@"></script>{js}</body></html>'''
+<div class="toast" data-toast role="status" aria-live="polite"></div><script src="pb.js?v=@V@"></script>{js}{BEACON}</body></html>'''
 
 # ---------------- blocks ----------------
 def note(b): return f'<p class="note">{T(b["note"])}</p>' if b.get("note") else ""

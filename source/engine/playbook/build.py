@@ -157,6 +157,15 @@ if M.get("type"):
             continue  # combined or descriptive rows are skipped
     tally["kit"] += len(STYLES)
 
+# ---------------- licensed web fonts, served from the brand's own font host (never from the repo) ----------------
+WEBFONTS = []
+for wf in (TH.get("webfonts") or []):
+    src = str(wf.get("src", ""))
+    if not re.fullmatch(r"https://[a-z0-9.-]+/[A-Za-z0-9._/-]+\.woff2", src) or not re.fullmatch(r"[A-Za-z0-9 ]{1,40}", str(wf.get("family", ""))):
+        problems.append(f"theme.webfonts: {wf!r} needs a family and an https .woff2 src"); continue
+    WEBFONTS.append({"family": wf["family"], "src": src, "weight": int(wf.get("weight", 400)), "style": "italic" if wf.get("style") == "italic" else "normal"})
+FONTFACE = "".join(f"@font-face{{font-family:'{w['family']}';src:url('{w['src']}') format('woff2');font-weight:{w['weight']};font-style:{w['style']};font-display:swap}}\n" for w in WEBFONTS)
+
 # ---------------- the playbook's look (D-093): grid, type roles and surfaces from the kit ----------------
 LOOK = M.get("look") or {}
 LOOK_CSS = ""
@@ -205,6 +214,7 @@ def head(title, desc, extra=""):
     robots = '<meta name="robots" content="noindex">' if B.get("noindex") else ""
     gf = "&".join("family=" + f.replace(" ", "+") for f in TH.get("google_fonts", []))
     fonts = f'<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?{e(gf)}&amp;display=swap" rel="stylesheet">' if gf else ""
+    for wf in WEBFONTS: fonts = f'<link rel="preload" href="{e(wf["src"])}" as="font" type="font/woff2" crossorigin>' + fonts
     return f'''<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)} · {e(B["name"])} {e(B["title"].lower())}</title><meta name="description" content="{e(desc)}">{robots}{fonts}
 <link rel="stylesheet" href="pb.css?v=@V@">{'<link rel="stylesheet" href="digital.css?v=@V@">' if LOOK and "digital.css" not in extra else ""}{extra}<link rel="icon" href="../favicon.ico" sizes="any"></head><body{' class="look"' if LOOK else ""}>'''
@@ -636,7 +646,7 @@ root = (f':root{{--ink:{R(TH["ink"])};--page:{R(TH["page"])};--paper:{R(TH["pape
         f'--m7:{mute[0]};--m5:{mute[1]};--m3:{mute[2]};--m1:{mute[3]};--danger:{TH.get("danger", "#c33")};--shade:color-mix(in srgb,var(--ink) 55%,#000);'
         f'--line:color-mix(in srgb,var(--ink) 14%,transparent);--serif:{TH["serif"]};--sans:{TH["sans"]};--radius:{TH.get("radius", "2px")};--ease:{TH.get("ease", "ease")};'
         f'--texture:{"url(" + img(TH["texture"]) + ")" if TH.get("texture") else "none"};--photo:{"url(" + img(TH["photo"]) + ")" if TH.get("photo") else "var(--dark)"}}}\n')
-(OUT / "pb.css").write_text(root + (HERE / "pb.css").read_text() + ("\n/* look (D-093) */\n" + LOOK_CSS + (HERE / "look.css").read_text() if LOOK else ""))
+(OUT / "pb.css").write_text(FONTFACE + root + (HERE / "pb.css").read_text() + ("\n/* look (D-093) */\n" + LOOK_CSS + (HERE / "look.css").read_text() if LOOK else ""))
 (OUT / "digital.css").write_text((HERE / "digital.css").read_text())
 if A.local_images:
     (OUT / "img").mkdir(exist_ok=True)

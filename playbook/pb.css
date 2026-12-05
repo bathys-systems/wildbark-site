@@ -1,4 +1,5 @@
-:root{--ink:#322222;--page:#f0eddd;--paper:#ffffff;--dark:#2f332f;--dark2:#313131;--m7:#625551;--m5:#918880;--m3:#bbb4a9;--m1:#ddd9ca;--danger:#b3322a;--shade:color-mix(in srgb,var(--ink) 55%,#000);--line:color-mix(in srgb,var(--ink) 14%,transparent);--serif:'OVR Press','Instrument Serif',Georgia,serif;--sans:'Host Grotesk',Helvetica,Arial,sans-serif;--radius:2px;--ease:cubic-bezier(.2,.7,.2,1);--texture:url(../img/bark.jpg);--photo:url(../img/dusk-fl-2.jpg)}
+@font-face{font-family:'OVR Press';src:url('https://fonts.bathys.systems/wildbark/ovr-press-regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+:root{--ink:#322222;--page:#f0eddd;--paper:#ffffff;--dark:#2f332f;--dark2:#313131;--m7:#625551;--m5:#918880;--m3:#bbb4a9;--m1:#ddd9ca;--danger:#b3322a;--shade:color-mix(in srgb,var(--ink) 55%,#000);--line:color-mix(in srgb,var(--ink) 14%,transparent);--serif:'OVR Press',Georgia,serif;--sans:'Host Grotesk',Helvetica,Arial,sans-serif;--radius:2px;--ease:cubic-bezier(.2,.7,.2,1);--texture:url(../img/bark.jpg);--photo:url(../img/dusk-fl-2.jpg)}
 /* Wildbark playbook. Sapwood page, Bark ink, OVR Press (Instrument Serif on the web) for the talking, Host Grotesk for the smalls.
    Built from the kit by scripts/build_pb.py. Never edit site/playbook by hand. */
 :root{--side:264px;--top:64px}

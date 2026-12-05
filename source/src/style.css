@@ -1,11 +1,12 @@
+@font-face{font-family:'OVR Press';src:url('https://fonts.bathys.systems/wildbark/ovr-press-regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 /* VOICE: dry, short, said flat. A studio drink, not a lifestyle brand.
    IDEA: a long, quiet journey, the way Aupale walks you from the film to the bottle: one idea per screen.
    PICTURE: the library's own photographs, full bleed, and the can, never redrawn.
    COLOUR and TYPE: Sapwood, Bark and Night; a flavour's tints only when that flavour is the subject.
-     OVR Press for display and body (falls back to Instrument Serif on the web), Host Grotesk for labels.
+     OVR Press for display and body (web licence, served from fonts.bathys.systems, D-096), Host Grotesk for labels.
    LAYOUT: big type, big space, anchor links, side panels in place of product pages, a footer that is revealed. */
 :root{--bark:#322222;--sap:#f0eddd;--night:#2f332f;--ice:#ffffff;
-  --serif:'OVR Press','Instrument Serif',Georgia,serif;--sans:'Host Grotesk',Helvetica,Arial,sans-serif;
+  --serif:'OVR Press',Georgia,serif;--sans:'Host Grotesk',Helvetica,Arial,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
